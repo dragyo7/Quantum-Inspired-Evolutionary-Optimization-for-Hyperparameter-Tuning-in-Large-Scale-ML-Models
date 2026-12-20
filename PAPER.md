@@ -18,7 +18,8 @@ cuts the cheapest trial from 30% to 6% of a full training. Equal-time study on 8
 1. **A matched test of the rotation gate in hyperparameter tuning.** Gate and linear update have equal strength at p = 0.5 and share
    everything else. On 52 unseen datasets the 95% intervals rule out a gain from the gate above 0.003 regret at 20 trainings and
    0.001 at 50, against 0.074 for Hyperband. We found no earlier test of this kind for tuning (section 2 says how far we looked).
-2. **An explanation**: the exact gate update beside the linear one, showing where the two differ.
+2. **Theory, checked against the code**: the exact gate update beside the linear one and where they differ (P1 to P4), and
+   a count of how many configurations Hyperband can try for a given cost of cheap trials (P5).
 3. **An open protocol** for judging such methods: matched parts, distinct unseen datasets, a fixed grid for random search too, and a
    budget in real time.
 4. **An equal-time study** with real training on 8 large datasets, including the official DEHB. TODO: running.
@@ -84,18 +85,25 @@ This is not proof that none exists.
 **Search.** Each parameter is 6 Q-bits, giving 64 levels that include both ends of its range. Ten individuals are measured in
 turn. A measured solution that is worse than the best so far moves its individual toward the best.
 
-**The rotation gate is a step-size rule.** Each Q-bit is measured and rotated alone, so p, the probability of a 1, is its full
-state. For a target bit of 1 and angle d, while the angle stays below 90 degrees:
+**Theory.** Full proofs are in FINDINGS.md; `proofs.py` checks each against the implementation.
 
-- rotation: p' = p cos(2d) + sin^2(d) + sqrt(p(1-p)) sin(2d)
-- linear control (PBIL): p' = p + sin(2d)(1-p), equal to the rotation at p = 0.5
-
-With d = 0.1 pi, rotation commits faster (0.5 to 0.976 in two steps, linear 0.915) and corrects a wrong commitment more slowly
-(0.02 to 0.194 in one step, linear 0.596).
+- *P1 (no quantum state is left).* Rotations act on one Q-bit at a time, so the register stays a product state. Measuring it
+  gives independent bits with probabilities p_i = sin^2(t_i). The algorithm is therefore a univariate estimation-of-distribution
+  algorithm, as Platel et al. argued; we prove it for this update directly.
+- *P2 (the gate as an update rule).* For target bit 1 and angle d, while t + d <= pi/2:
+  p' = p cos 2d + sin^2 d + sqrt(p(1-p)) sin 2d. The linear control (PBIL) is p' = p + sin 2d (1 - p).
+- *P3 (fair control).* The two rules give the same step at p = 1/2, where every probability starts.
+- *P4 (where they differ).* Near the wrong end the gate's step tends to sin^2 d, against sin 2d for the linear rule (0.095 and
+  0.588 at d = 0.1 pi). Near the right end the gate reaches the cap 0.98 in a fixed number of steps, while the linear rule closes
+  the gap geometrically. From 0.5 the gate needs 3 steps to reach the cap, the linear rule 4. From 0.02 both need 5. The
+  rules therefore differ only in the first few updates of a bit, which predicts a small effect on tuning.
 
 **Schedule.** Hyperband with shares 1/27, 1/9, 1/3 and 1. Only fully trained configurations count as results.
 
 **Cheap trials for XGBoost.** Share of trees instead of rows. A promoted configuration keeps its trees and adds the rest.
+
+- *P5 (what a cheap trial buys).* One round of our Hyperband starts 49 configurations. Configurations per unit of time = 49 /
+  total cost of the round's trainings. This is 3.13 when cost equals share, the usual assumption, and 1 for plain random search.
 
 ## 4. Protocol
 
@@ -146,6 +154,10 @@ loses on 48 of 50 XGBoost datasets (p < 0.001). There, training on 1/27 of the r
 With this change, 5 minutes and 3 seeds on Covertype gave 0.966 for QEA + Hyperband, 0.955 for TPE, 0.954 for PBIL + Hyperband,
 0.950 for random + Hyperband and 0.944 for random search. This is a pilot on a development dataset, not a test.
 
+Putting the measured costs into P5 (counted by running the scheduler): fewer rows give 1.62 configurations per full training
+of time, fewer trees from scratch 2.69, and fewer trees continued 3.28. This explains 5.2: with fewer rows, Hyperband tries
+only 1.6 times as many configurations as random search, not 3 times.
+
 ### 5.4 Equal-time study (study D)
 
 TODO: `results_study/summary.md` and `results_study/dehb.md`.
@@ -157,7 +169,7 @@ Training that model on raw scores, searching near the best configurations, and o
 
 ## 6. What each outcome of study D will mean
 
-Written with 4 of 240 runs finished, all on one dataset.
+Written with 4 of 240 runs finished, all on one dataset, and not changed since.
 
 | Main comparison (8 datasets, Holm) | If significant in favour | If not significant | If significant against |
 |---|---|---|---|
@@ -188,4 +200,4 @@ real training. If it does not, the conclusion is limited to the surrogates and s
 
 ## 8. Reproduce
 
-`paper_tables.py` (5.1, 5.2), `tune.py` (5.3), `run_study.py` and `run_dehb.py` (5.4). See README.
+`proofs.py` (section 3), `paper_tables.py` (5.1, 5.2), `tune.py` (5.3), `run_study.py` and `run_dehb.py` (5.4). See README.
