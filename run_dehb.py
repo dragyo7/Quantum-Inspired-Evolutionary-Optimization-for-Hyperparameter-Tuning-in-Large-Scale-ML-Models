@@ -1,0 +1,72 @@
+"""Official DEHB (Awad et al. 2021, package `dehb`) on the run_study.py datasets: same splits, model, grid and time limit.
+
+    python run_dehb.py [folder with dehb and its dependencies, default .dehb_pkgs]     # resumable
+
+Kept out of requirements.txt because dehb needs a newer dask than many setups have. Install it in its own folder:
+    pip install --target <folder> dehb
+"""
+import os
+import sys
+import tempfile
+
+import numpy as np
+import pandas as pd
+from scipy.stats import wilcoxon
+
+import mfhpo
+import run_study as study
+from analyze import md
+
+RAW = f'{study.OUT}/dehb_raw.csv'
+
+
+def optimize(evaluate, space, sampler, schedule, budget, seed, clock=None, levels=None):
+    """Stands in for mfhpo.optimize: DEHB proposes configs and fidelities, the Runner keeps the same time rules."""
+    from dehb import DEHB
+    sp = mfhpo.Space(space, levels)
+    r = mfhpo.Runner(evaluate, sp, mfhpo.Random(sp, np.random.default_rng(seed)), budget, clock)
+    opt = DEHB(f=lambda *a, **k: None, dimensions=sp.dim, configspace=False, min_fidelity=mfhpo.FRACTIONS[0],
+               max_fidelity=1.0, eta=mfhpo.ETA, seed=seed, n_workers=1, output_path=tempfile.mkdtemp())
+    try:
+        while True:
+            job = opt.ask()
+            x = np.asarray(job['config'])
+            frac = min(mfhpo.FRACTIONS, key=lambda f: abs(np.log(f / job['fidelity'])))
+            r.seen.add(tuple(sp.decode(x).values()))
+            score = r.train(x, frac)
+            opt.tell(job, {'fitness': -score, 'cost': frac})  # DEHB minimises
+    except mfhpo.Done:
+        return r
+
+
+def report():
+    d = pd.concat([pd.read_csv(f'{study.OUT}/raw.csv'), pd.read_csv(RAW)])
+    keep = d[d.method == 'dehb/hb'].set_index(['data', 'seed']).index
+    d = d[d.set_index(['data', 'seed']).index.isin(keep)]
+    p = d.pivot_table(index='data', columns='method', values='test_acc')
+    out = [f'# Official DEHB: {len(p)} datasets\n', md(p.round(4).reset_index()), '']
+    for m in ('qea/hb', 'gpbil/hb', 'random/hb'):
+        x = (p[m] - p['dehb/hb']).dropna()
+        out.append(f'- {m} vs DEHB: {100 * x.mean():+.2f} points on average, better on {(x > 0).sum()} of {len(x)}, '
+                   f'uncorrected p = {wilcoxon(x).pvalue:.2g}')
+    open(f'{study.OUT}/dehb.md', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+    print('\n'.join(out))
+
+
+if __name__ == '__main__':
+    sys.path.insert(0, sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '.dehb_pkgs'))
+    from loguru import logger
+    logger.remove()
+    mfhpo.optimize = optimize
+    done = set()
+    if os.path.exists(RAW):
+        done = set(pd.read_csv(RAW)[['data', 'seed']].itertuples(index=False, name=None))
+    for seed in range(study.SEEDS):
+        for i, (name, _, minutes, _) in study.DATASETS.items():
+            if (name, seed) in done:
+                continue
+            X, y = study.load(i)
+            row = {'data': name, **study.tune.tune(X, y, 'xgboost', 'dehb', 'hb', 20, seed, minutes)}
+            pd.DataFrame([row]).to_csv(RAW, mode='a', index=False, header=not os.path.exists(RAW))
+            print({k: v for k, v in row.items() if k != 'best_params'}, flush=True)
+    report()

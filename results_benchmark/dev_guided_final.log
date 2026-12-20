@@ -1,0 +1,56 @@
+reference medians agree: True
+gqea+rank identical to GQEA: True
+budget          5       10      20      35      50
+method                                            
+GPBIL       0.4096  0.3375  0.2519  0.2063  0.1675
+GQEA        0.4096  0.3347  0.2503  0.2167  0.1846
+MODEL       0.4096  0.3314  0.2548  0.2312  0.1940
+gpbil+both  0.4096  0.3597  0.2810  0.2376  0.2036
+gpbil/hb    0.4096  0.3397  0.2600  0.2189  0.1754
+gqea+both   0.4096  0.3569  0.2815  0.2412  0.2078
+gqea+local  0.4096  0.3619  0.2866  0.2437  0.2024
+gqea+rank   0.4096  0.3347  0.2503  0.2167  0.1846
+gqea/hb     0.4096  0.3379  0.2631  0.2268  0.1928
+model+both  0.4096  0.3600  0.2896  0.2562  0.2156
+model/hb    0.4096  0.3257  0.2557  0.2270  0.1946
+pbil/hb     0.4096  0.3425  0.2607  0.2160  0.1779
+qea/hb      0.4096  0.3362  0.2642  0.2224  0.1876
+random/hb   0.4209  0.3557  0.2862  0.2517  0.2299
+tpe/full    0.5728  0.4446  0.2923  0.2296  0.2004
+budget          5       10      20      35      50
+method                                            
+GPBIL       0.1190  0.0967  0.0883  0.0839  0.0851
+GQEA        0.1190  0.1030  0.0907  0.0908  0.0898
+MODEL       0.1190  0.0964  0.0746  0.0682  0.0672
+gpbil+both  0.1190  0.1120  0.0969  0.0841  0.0824
+gpbil/hb    0.1190  0.1093  0.0967  0.0958  0.0868
+gqea+both   0.1190  0.1166  0.0938  0.0897  0.0906
+gqea+local  0.1190  0.1104  0.0922  0.0891  0.0909
+gqea+rank   0.1190  0.1030  0.0907  0.0908  0.0898
+gqea/hb     0.1190  0.0990  0.0906  0.0863  0.0875
+model+both  0.1190  0.1128  0.1004  0.0936  0.0885
+model/hb    0.1190  0.0890  0.0722  0.0627  0.0620
+pbil/hb     0.1190  0.1046  0.0887  0.0802  0.0869
+qea/hb      0.1190  0.1013  0.0876  0.0796  0.0768
+random/hb   0.1533  0.1150  0.0860  0.0693  0.0629
+tpe/full    0.1982  0.1475  0.1088  0.0906  0.0807
+20 GQEA - qea/hb -0.0139 better 49/worse 19 p=0.0036
+20 GQEA - pbil/hb -0.0104 better 38/worse 29 p=0.14
+20 GQEA - MODEL -0.0045 better 35/worse 32 p=0.61
+20 GQEA - GPBIL -0.0016 better 30/worse 37 p=0.72
+20 GQEA - random/hb -0.0359 better 54/worse 15 p=2.3e-05
+20 GQEA - tpe/full -0.042 better 56/worse 17 p=1.8e-05
+20 GQEA - gqea/hb -0.0128 better 43/worse 25 p=0.017
+20 MODEL - qea/hb -0.0094 better 40/worse 28 p=0.12
+20 GPBIL - pbil/hb -0.0088 better 43/worse 23 p=0.083
+20 GPBIL - MODEL -0.0029 better 36/worse 30 p=0.65
+50 GQEA - qea/hb -0.003 better 40/worse 26 p=0.27
+50 GQEA - pbil/hb 0.0068 better 28/worse 39 p=0.2
+50 GQEA - MODEL -0.0093 better 39/worse 27 p=0.16
+50 GQEA - GPBIL 0.0171 better 16/worse 50 p=0.00064
+50 GQEA - random/hb -0.0453 better 51/worse 16 p=6.9e-05
+50 GQEA - tpe/full -0.0158 better 47/worse 22 p=0.015
+50 GQEA - gqea/hb -0.0082 better 38/worse 29 p=0.2
+50 MODEL - qea/hb 0.0063 better 28/worse 38 p=0.27
+50 GPBIL - pbil/hb -0.0104 better 42/worse 24 p=0.034
+50 GPBIL - MODEL -0.0265 better 51/worse 14 p=9.4e-05

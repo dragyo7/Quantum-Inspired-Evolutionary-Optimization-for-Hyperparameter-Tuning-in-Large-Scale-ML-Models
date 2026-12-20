@@ -1,0 +1,204 @@
+# Findings: what this project proves, and how
+
+Project: *Quantum-Inspired Evolutionary Optimization for Hyperparameter Tuning in Large-Scale ML Models.*
+Written 2026-12-20. Every formula below is checked numerically by `python proofs.py`, against the project's own code.
+Section 4 still has TODO entries: those experiments are running (`run_all.bat`).
+
+---
+
+## 0. The answer in one paragraph
+
+**In simple terms:** quantum-inspired tuning does work better than plain random search. But the part that makes it
+"quantum" (the rotation gate) is not what makes it work. The wins come from three ordinary ideas: (1) trying many settings
+cheaply and finishing only the good ones (Hyperband), (2) a fixed grid of values that includes the ends of each range, and
+(3) learning which values worked before. We prove mathematically that the "qubits" here are just probabilities, so the gate
+can only be a different step size. We measure that this step size makes no useful difference, and we show when cheap trials
+stop being cheap.
+
+**Status of each claim**
+
+| # | Claim | Kind of evidence | Status |
+|---|---|---|---|
+| 1 | The Q-bits in this algorithm are only a list of probabilities | Mathematical proof (P1) | **Proven** |
+| 2 | The rotation gate is a step-size rule, with this exact formula | Proof (P2), matches code (P3) | **Proven** |
+| 3 | The gate and the linear rule differ only near 0 and 1, and only for a few steps | Proof (P4) | **Proven** |
+| 4 | So the gate should make little difference in tuning | Prediction from 3 | Tested in 5 |
+| 5 | It makes no useful difference: at most 0.003 regret, against 0.074 for Hyperband | 52 unseen benchmark datasets | **Supported** |
+| 6 | Hyperband, the grid and learning give the gains, in that order | Same benchmark | **Supported** (grid and learning: post-hoc) |
+| 7 | Hyperband's gain depends on what cheap trials cost; rows give 1.6 tries per full training, trees 3.3 | Derivation (P6) from measured times | **Proven** for the measured costs |
+| 8 | All of this holds in real training, at equal time, on 8 large datasets | Real training | **TODO: running** |
+| 9 | The gate does not win even with its own best step size | Benchmark | **TODO: queued** |
+
+---
+
+## 1. The question
+
+Quantum-inspired evolutionary algorithms (QEAs) describe each setting as a string of "Q-bits" and move them with a
+"rotation gate". Papers on tuning credit the quantum ideas for their results. We ask which part really helps.
+
+**Simple terms:** a cake recipe has five ingredients and tastes good. We remove one ingredient at a time to find which one
+matters.
+
+---
+
+## 2. Mathematics
+
+### P1. The Q-bits are just probabilities
+
+**Statement.** Each Q-bit is a pair of numbers (cos t, sin t). Measuring it gives 1 with probability p = sin² t. The
+algorithm only ever rotates one Q-bit at a time and never links two. Then the whole register stays a *product state*, and
+measuring it gives independent bits with probabilities p₁, …, pₙ.
+
+**Proof.** A product state is |ψ⟩ = ⊗ᵢ (cos tᵢ|0⟩ + sin tᵢ|1⟩). A rotation of qubit i is I ⊗ … ⊗ R(d) ⊗ … ⊗ I, which maps
+the i-th factor to (cos(tᵢ+d)|0⟩ + sin(tᵢ+d)|1⟩) and leaves the others alone, so the result is again a product state. For
+a product state, the probability of a bit string b is the product of |amplitude|² over the factors, that is ∏ pᵢ^bᵢ
+(1−pᵢ)^(1−bᵢ). These are independent bits. ∎
+
+**Check.** `proofs.py` builds the full 16-number state of 4 qubits, applies 20 real gate matrices, and compares the result
+with the product of the four pᵢ. Largest difference: 1.4e-16 (rounding error).
+
+**Meaning.** Nothing quantum is left: no entanglement, no interference. The algorithm is a classical method that keeps
+one probability per bit, which is exactly what PBIL and other estimation-of-distribution algorithms do (as Platel et al.
+argued in 2009; we give the direct proof for our setting).
+
+**Simple terms:** a "Q-bit" here is a coin with a known bias. Calling it a qubit does not make it behave differently from
+a coin.
+
+### P2. The exact formula of the rotation gate
+
+**Statement.** If p = sin² t and the gate turns t by d (staying within 0 to 90°), the new probability is
+
+  p′ = p·cos 2d + sin² d + √(p(1−p))·sin 2d.
+
+**Proof.** sin²(t+d) = (1 − cos(2t+2d))/2 = (1 − cos 2t cos 2d + sin 2t sin 2d)/2. Use cos 2t = 1 − 2p and
+sin 2t = 2√(p(1−p)): this gives (1 − cos 2d)/2 + p cos 2d + √(p(1−p)) sin 2d, and (1 − cos 2d)/2 = sin² d. ∎
+
+**Check.** Holds on 5,226 pairs (p, d) to 3e-16. P3 checks that `mfhpo.QEA` applies exactly this formula, and exactly
+p + sin 2d·(1 − p) for the linear control, only to bits that differ from the best solution, then keeps p in [0.02, 0.98].
+
+**Simple terms:** the gate is just a rule for how much to bend the coin's bias towards the winning side.
+
+### P4. Where the gate and the simple rule differ
+
+Linear rule (PBIL): p′ = p + s(1 − p) with s = sin 2d. We use d = 0.1π.
+
+1. **Same step at p = ½.** Both move ½ to ½ + ½ sin 2d = 0.794. (Substitute p = ½ in P2.) So the comparison is fair at
+   the start, where every probability begins.
+2. **Near the wrong end, the gate is slow.** As p → 0, the gate's step tends to sin² d = 0.095; the linear step tends to
+   sin 2d = 0.588. That is 6 times smaller, so the gate is slow to undo a wrong commitment.
+3. **Near the right end, the gate is fast.** The angle grows by a fixed d per step, so the gate reaches the cap 0.98
+   after ⌈(arcsin√0.98 − t₀)/d⌉ steps. The linear rule closes the gap geometrically, (1 − s)^k, and needs
+   ⌈ln(0.02/(1 − p₀)) / ln(1 − s)⌉ steps.
+
+| Start | Gate | Linear |
+|---|---|---|
+| 0.5 (undecided) | 0.794, 0.976, 0.98 (3 steps) | 0.794, 0.915, 0.965, 0.98 (4 steps) |
+| 0.02 (wrong) | 0.194, 0.485, 0.781, 0.971, 0.98 (5 steps) | 0.596, 0.833, 0.931, 0.972, 0.98 (5 steps) |
+
+**Prediction.** The two rules differ only in the first few updates of a bit, and in opposite directions at the two ends.
+Each bit gets only a handful of updates in a short tuning run. So the gate should change results only slightly. The
+direction cannot be predicted from the formula alone.
+
+**Simple terms:** the gate is like a driver who brakes late and steers back slowly. On a short trip that barely changes
+where you end up.
+
+### P5. Why the grid helps
+
+Six Q-bits per setting give 64 values from the lowest to the highest, in steps of 1/63, *including both ends*. Random
+search over a continuous range never picks an exact end. When the best value of a setting sits at the edge of its range,
+which is common in tuning, the grid finds it with probability 2/64 per draw and random search never does.
+**Status:** this explains the measured grid gain, but we have not tested *why* the grid helps (TODO if a reviewer asks).
+
+**Simple terms:** random search never tries "the maximum" exactly; the grid always includes it.
+
+### P6. When cheap trials stop being cheap
+
+Hyperband in our code starts 49 configurations per round (27 + 12 + 6 + 4) and trains them on shares 1/27, 1/9, 1/3 and 1.
+Configurations tried per unit of time = 49 / (total cost of all trainings in the round). Plain random search tries 1 per
+full training.
+
+Costs measured on Covertype (`results_time/fidelity_pilot.csv`), counted by running the real scheduler:
+
+| Cheap trial | Cost of 1/27 share | Configs per full training of time |
+|---|---|---|
+| Ideal (cost = share) | 3.7% | 3.13 |
+| Fewer rows | 30% | **1.62** |
+| Fewer trees, from scratch | 6% | 2.69 |
+| Fewer trees, continued when promoted | 6% | **3.28** |
+
+**Meaning.** With fewer rows, Hyperband tries only 1.6 times as many configs as random search, not 3 times, because each
+cheap trial still pays a fixed start-up cost. This is why its advantage disappears for XGBoost when time is counted
+(section 4.2). Training fewer trees and continuing them restores the advantage, even slightly above the ideal.
+Li et al. (Hyperband) already reported sublinear savings; what is new here is the exact count for this scheduler.
+
+**Simple terms:** a cheap test is not cheap if setting it up takes most of the time. Tests with fewer trees have little
+set-up cost, so many more of them fit in the same time.
+
+---
+
+## 3. What the mathematics predicts
+
+1. Replacing the gate by the linear rule should change little (P4).
+2. Hyperband should give the largest gain, because it multiplies the number of configurations tried (P6).
+3. Hyperband with fewer rows should lose much of its advantage when time is counted (P6: 1.6 instead of 3.1).
+4. Learning (the probabilities) needs several updates per bit before it helps, so it should help more at 50 trainings
+   than at 20.
+
+---
+
+## 4. Practical evidence
+
+### 4.1 Benchmark: 52 datasets never used during development, 10 repeats each
+
+YAHPO Gym surrogates (`lcbench`: neural networks, `rbv2_xgboost`). Regret: 0 = best known, 1 = a typical random setting.
+Lower is better. Source: `results_benchmark/paper_tables.md`.
+
+| Method | Adds | After 20 trainings | After 50 |
+|---|---|---|---|
+| Random search | | 0.316 | 0.226 |
+| + Hyperband | schedule | 0.242 | 0.185 |
+| + 64-level grid | grid | 0.220 | 0.166 |
+| + learning, linear rule (PBIL) | learning | 0.205 | 0.137 |
+| + learning, rotation gate (QEA) | the quantum part | 0.211 | 0.144 |
+| TPE (Optuna), for reference | | 0.262 | 0.163 |
+
+- Prediction 1: **confirmed.** Gate against linear: +0.006 at 20 (95% interval −0.003 to +0.017) and +0.007 at 50
+  (−0.001 to +0.016). The gate's possible benefit is at most 0.003, against 0.074 for Hyperband.
+- Prediction 2: **confirmed.** Hyperband: −0.074 at 20 (Holm-corrected p < 0.001), the largest single gain.
+- Prediction 4: **confirmed** (post-hoc). Learning: not clear at 20 (p = 0.08 to 0.12), clear at 50 (p = 0.003 and 0.0005).
+
+### 4.2 Counting time instead of trainings (post-hoc)
+
+After 20 units of predicted training time, QEA + Hyperband beats random search on 9 of 10 neural-network datasets, but loses
+on 48 of 50 XGBoost datasets, where cheap trials use fewer rows. Prediction 3: **confirmed**, and P6 gives the reason.
+
+### 4.3 Real training at equal time (study D)
+
+8 OpenML datasets, 100,968 to 1,025,009 rows, XGBoost with fewer trees and continued training, 5 seeds, plus the official
+DEHB. **TODO: running, 22 of 240 runs done.** Results go to `results_study/summary.md` and `results_study/dehb.md`.
+
+### 4.4 Each rule at its own best step size
+
+**TODO: queued** (`posthoc_step.py`). Decision rule fixed before running: the gate counts as "no meaningful help" if the
+95% interval rules out a gain of 0.02.
+
+---
+
+## 5. Conclusion so far
+
+**Proven:** in this algorithm, quantum-inspired means "a probability per bit with a particular step rule" (P1 to P4).
+
+**Supported by data:** in tuning, that step rule adds nothing measurable. The gains come from Hyperband, the grid and
+learning (4.1, 4.2).
+
+**Shown with a formula and measurements:** Hyperband's gain depends on what a cheap trial costs, and fewer trees fix it for
+XGBoost (P6).
+
+**Not yet shown:** the same in real training at equal time (4.3), and against the gate's best step size (4.4).
+
+**Not claimed:** a new optimizer, a quantum speed-up, results on data far larger than 1 million rows, or results for
+entanglement-based quantum-inspired methods.
+
+**What this means for practice:** if you want the benefits people attribute to quantum-inspired tuning, use Hyperband with
+cheap trials that really are cheap, a value grid that includes the range ends, and a simple learned sampler. The quantum
+vocabulary can be dropped without losing anything we could measure.

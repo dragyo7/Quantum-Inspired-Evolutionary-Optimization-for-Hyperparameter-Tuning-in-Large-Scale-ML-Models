@@ -1,0 +1,7 @@
+# downloaded or generated; see README for how to get them back
+data/
+.dehb_pkgs/
+graphify-out/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
