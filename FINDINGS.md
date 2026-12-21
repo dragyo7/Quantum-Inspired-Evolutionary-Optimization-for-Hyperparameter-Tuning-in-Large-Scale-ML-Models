@@ -27,7 +27,7 @@ stop being cheap.
 | 6 | Hyperband, the grid and learning give the gains, in that order | Same benchmark | **Supported** (grid and learning: post-hoc) |
 | 7 | Hyperband's gain depends on what cheap trials cost; rows give 1.6 tries per full training, trees 3.3 | Derivation (P6) from measured times | **Proven** for the measured costs |
 | 8 | All of this holds in real training, at equal time, on 8 large datasets | Real training | **TODO: running** |
-| 9 | The gate does not win even with its own best step size | Benchmark | **TODO: queued** |
+| 9 | The gate does not win even with its own best step size | 52 unseen benchmark datasets | **Supported** |
 
 ---
 
@@ -179,8 +179,19 @@ DEHB. **TODO: running, 22 of 240 runs done.** Results go to `results_study/summa
 
 ### 4.4 Each rule at its own best step size
 
-**TODO: queued** (`posthoc_step.py`). Decision rule fixed before running: the gate counts as "no meaningful help" if the
-95% interval rules out a gain of 0.02.
+Each rule chose its step from 0.025π, 0.05π, 0.1π and 0.2π on the dev datasets, by a rule fixed before running
+(`results_benchmark/posthoc_step.md`). Both chose 0.1π, the step used everywhere else. On the 52 unseen datasets:
+
+| Budget | Gate minus linear (regret) | 95% interval | Wins/ties/losses for the gate | Gain of 0.02 ruled out? |
+|---|---|---|---|---|
+| 20 trainings | +0.006 | −0.003 to +0.018 | 25/2/25 | Yes |
+| 50 trainings | +0.007 | −0.001 to +0.016 | 19/3/30 | Yes |
+
+Positive means the gate is worse. Prediction 1: **confirmed again**, now with each rule at its own best step.
+Across all four steps the linear rule is never worse than the gate by more than 0.003, and the single best setting on the
+test datasets is the linear rule at 0.05π. That was not the dev choice, so we report it only as an observation.
+(Mean regret here is scaled within this experiment's methods, so its level differs slightly from 4.1; the differences
+are what matter.)
 
 ---
 
@@ -188,13 +199,13 @@ DEHB. **TODO: running, 22 of 240 runs done.** Results go to `results_study/summa
 
 **Proven:** in this algorithm, quantum-inspired means "a probability per bit with a particular step rule" (P1 to P4).
 
-**Supported by data:** in tuning, that step rule adds nothing measurable. The gains come from Hyperband, the grid and
-learning (4.1, 4.2).
+**Supported by data:** in tuning, that step rule adds nothing measurable, even when each rule gets its best step size.
+The gains come from Hyperband, the grid and learning (4.1, 4.2, 4.4).
 
 **Shown with a formula and measurements:** Hyperband's gain depends on what a cheap trial costs, and fewer trees fix it for
 XGBoost (P6).
 
-**Not yet shown:** the same in real training at equal time (4.3), and against the gate's best step size (4.4).
+**Not yet shown:** the same in real training at equal time (4.3).
 
 **Not claimed:** a new optimizer, a quantum speed-up, results on data far larger than 1 million rows, or results for
 entanglement-based quantum-inspired methods.

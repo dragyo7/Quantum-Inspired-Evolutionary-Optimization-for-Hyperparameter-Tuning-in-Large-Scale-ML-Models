@@ -15,7 +15,7 @@ Where an older number below differs, PAPER.md is right.
 |---|---|
 | 1. Equal-time study (`run_study.py`; all remaining steps run from `run_all.bat`) | 240 runs finished and `results_study/summary.md` written |
 | 2. Official DEHB on the same 8 datasets, time limits and seeds | 40 more runs (`run_dehb.py`, starts by itself after the study), `results_study/dehb.md` written |
-| 2b. Step-size test of the gate (`posthoc_step.py`, queued). Added after the literature survey because it tests the main claim | `results_benchmark/posthoc_step.md` written |
+| 2b. Step-size test of the gate (`posthoc_step.py`, done 2026-12-22: the gate does not help at any step). Added after the literature survey because it tests the main claim | `results_benchmark/posthoc_step.md` written |
 | 3. Read the 6 closest papers in full: Han & Kim, Platel et al., Wang et al., DEHB, PF-DFS, plus the 2026 critical analysis (10.3390/pr14233860) | Related-work section written |
 | 4. Write the paper | Draft complete |
 

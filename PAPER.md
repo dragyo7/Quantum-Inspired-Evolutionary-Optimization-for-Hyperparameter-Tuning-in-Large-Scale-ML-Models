@@ -162,6 +162,13 @@ only 1.6 times as many configurations as random search, not 3 times.
 
 TODO: `results_study/summary.md` and `results_study/dehb.md`.
 
+### 5.4b Each rule at its own best step (post-hoc, rule fixed before running)
+
+Steps 0.025π, 0.05π, 0.1π and 0.2π, 10 seeds, chosen on the dev datasets. Both rules chose 0.1π. On the 52 unseen
+datasets the gate minus the linear rule is +0.006 regret at 20 trainings (95% CI −0.003 to +0.018, 25/2/25) and +0.007
+at 50 (−0.001 to +0.016, 19/3/30). A gate gain of 0.02 is ruled out at both budgets. The best test setting was the linear
+rule at 0.05π, which the dev rule did not select. Source: `results_benchmark/posthoc_step.md`.
+
 ### 5.5 Attempts that did not work
 
 A model choosing among Q-bit samples gave small gains on dev and missed our adoption rule, so it is only a challenger in study D.
@@ -189,7 +196,6 @@ real training. If it does not, the conclusion is limited to the surrogates and s
 - The grid, time and model analyses are post-hoc.
 - Entries in the benchmark shared datasets between dev and test. We found this later and removed the overlap.
 - "Large-scale" here means 100,000 to 1 million rows on one laptop GPU. Industrial datasets are far larger and behave differently in cost.
-- The gate and the linear update were compared at one step size. TODO: `posthoc_step.py` gives each its own best step (queued).
 - Spoken Arabic digit is classified one 10 ms sound frame at a time, so accuracy is near chance (about 15% against 10%). It was
   chosen before any result and stays in, but it can hardly separate the methods.
 - Only tabular classification. No entanglement-based quantum-inspired method was tested, so the gate result covers only
