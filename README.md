@@ -33,6 +33,7 @@ The notebooks are single-seed demos. To try another dataset, change `DATASET` in
 | `mfhpo.py` | **Proposed method** (Q-bit search + Hyperband) and its baselines: 9 samplers x 2 budget schedules |
 | `run_benchmark.py` | Main study on 153 datasets, with statistics across datasets |
 | `posthoc_grid.py` | Check of how much of the win comes from QEA's search grid |
+| `paper/` | IEEE conference version (`main.tex`, `refs.bib`, figures from `figures.py`); compile on Overleaf or with pdflatex |
 | `FINDINGS.md` | **What is proven and how**: the maths, its predictions and the evidence, in detail and in simple terms |
 | `proofs.py` | Checks every formula in FINDINGS.md against the real code |
 | `PAPER.md` | **Paper draft**: claims, results, limitations |

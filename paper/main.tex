@@ -1,0 +1,264 @@
+% IEEE conference version of PAPER.md. Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% (or upload this folder to Overleaf). Figures: python figures.py
+%
+% Before submission (TODO):
+%  - authors and affiliations; check whether the venue is double-blind
+%  - read in full: Platel et al. [platel2009] and the 2026 critical analysis [gilea2026]; both are cited from abstracts only
+%  - check Hyperband and DEHB statements against the PDFs; check the two hand-entered references (baluja1994, falkner2018)
+%  - check the venue's page limit (this draft targets 6 pages)
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+
+\begin{document}
+
+\title{Quantum-Inspired Evolutionary Optimization for Hyperparameter Tuning in Large-Scale ML Models:\\
+Where Do the Gains Come From?}
+
+\author{\IEEEauthorblockN{TODO: authors}
+\IEEEauthorblockA{TODO: affiliation}}
+
+\maketitle
+
+\begin{abstract}
+Quantum-inspired evolutionary algorithms (QEAs) have been proposed for hyperparameter tuning, but their gains are rarely
+traced to a specific component. We combine a Q-bit evolutionary search with Hyperband and switch its parts on and off: the
+budget schedule, the search grid, the learned probabilities and the rotation gate. We prove that, without entanglement, the
+Q-bit register is a vector of independent bit probabilities and the rotation gate is only a step-size rule on them, and we
+give the update in closed form. On 52 unseen surrogate datasets from YAHPO Gym, the combination has lower regret than random
+search and TPE after 20 full trainings; most of the gain comes from Hyperband and the grid, the learned probabilities add a
+gain by 50 trainings, and the gate adds nothing: a gain above 0.003 regret is ruled out, against 0.074 for Hyperband, and
+the gate still does not help when each update rule uses its own best step size. We also count how many configurations
+Hyperband can try per unit of time, and show why its advantage disappears when cheap XGBoost trials use fewer rows and returns
+when they use fewer trees. In real training at equal time on 8 datasets of 0.1 to 1 million rows (280 runs), the gate again
+does not help, and no tuner, including TPE and the official DEHB, is significantly better than another.
+\end{abstract}
+
+\begin{IEEEkeywords}
+hyperparameter optimization, quantum-inspired evolutionary algorithms, Hyperband, ablation study, estimation of distribution
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Quantum-inspired evolutionary algorithms represent a solution as a string of Q-bits and move them with a rotation
+gate~\cite{han2002}. Several papers apply them to hyperparameter tuning~\cite{li2017,peng2019,szwarcman2019,qibonn2025}
+and report good results, but the quantum-inspired parts are tested together with everything else. This makes it hard to know
+what a practitioner should keep.
+
+We take such a method apart. Our tuner measures Q-bits to sample configurations, trains them with Hyperband~\cite{li2016hyperband},
+and moves the Q-bits towards the best configuration with the rotation gate. We then replace or remove one part at a time.
+
+Contributions:
+\begin{enumerate}
+\item A matched test of the rotation gate in hyperparameter tuning: the gate against a linear update of equal strength at
+$p=\tfrac12$, with everything else shared, on 52 unseen datasets, also with each rule at its own best step size.
+\item Theory checked against the implementation: the Q-bit register is a product state, the gate's exact update, where it
+differs from the linear rule, and how many configurations Hyperband can try for a given cost of cheap trials.
+\item An equal-time study with real training on 8 large datasets, including the official DEHB~\cite{awad2021}.
+\item An open protocol and code: distinct unseen datasets, the same grid for random search, and budgets in real time.
+\end{enumerate}
+We do not claim a new optimizer, a quantum speed-up, or state-of-the-art results.
+
+\section{Related Work}
+
+\textit{Quantum-inspired evolution.} Han and Kim introduced the Q-bit representation and the rotation gate~\cite{han2002}.
+Platel et al.\ showed that QEA is an estimation-of-distribution algorithm~\cite{platel2009}, and Wang et al.\ treat its
+individuals as probability vectors~\cite{wang2014}. The view in Section~\ref{sec:theory} is therefore not new; we add the
+exact update beside a matched linear one and test the difference in tuning. The linear rule is the update of
+PBIL~\cite{baluja1994}.
+
+\textit{Quantum-inspired tuning.} Earlier work tunes networks on MNIST~\cite{li2017}, adds a surrogate model~\cite{peng2019},
+searches architectures~\cite{szwarcman2019}, and tunes networks on tabular data~\cite{qibonn2025}. None of the parts we could
+read isolates the gate.
+
+\textit{Doubts about metaphors.} Sörensen~\cite{sorensen2013} and Camacho-Villalón et al.~\cite{camacho2022} criticise algorithms
+whose novelty is mostly a metaphor. A 2026 critical analysis of quantum-inspired multi-objective algorithms~\cite{gilea2026}
+reports, in its abstract, that their clear win comes from the binary encoding rather than the quantum-inspired operator. Our
+result points the same way for single-objective tuning with partial training and a matched control.
+
+\textit{Multi-fidelity tuning.} Hyperband trains many configurations cheaply and continues the best~\cite{li2016hyperband}. BOHB
+replaces its random sampling with a model~\cite{falkner2018}, DEHB with differential evolution~\cite{awad2021}, and PF-DFS adds
+fidelity selection to evolutionary algorithms~\cite{takenaga2025}. Moosbauer et al.\ ablate multi-fidelity tuners on
+YAHPO Gym~\cite{moosbauer2021}; their design space has no Q-bit or PBIL sampler. Kapoor and Perrone find XGBoost training
+time roughly linear in rows on 15--70\,GB datasets~\cite{kapoor2021}, so the cost effect we report is specific to smaller data.
+
+\section{Method and Theory}
+\label{sec:theory}
+
+\textit{Search.} Each hyperparameter is encoded by 6 Q-bits, giving 64 evenly spaced levels including both ends of its
+range. Ten individuals are measured in turn. When a measured configuration is worse than the best so far, its individual moves
+towards the best on the bits where they differ, by angle $\delta = 0.1\pi$, and probabilities are kept in $[0.02, 0.98]$.
+Configurations are trained by Hyperband with $\eta = 3$ and training shares $\tfrac{1}{27}, \tfrac19, \tfrac13, 1$; only fully
+trained configurations count as results. For XGBoost~\cite{chen2016} a cheap trial trains a share of the trees, and a promoted
+configuration continues from them.
+
+Each Q-bit is $\cos t\,|0\rangle + \sin t\,|1\rangle$, measured as 1 with probability $p = \sin^2 t$.
+
+\textit{P1 (no quantum state remains).} A rotation acts on one Q-bit, $I\otimes\cdots\otimes R(\delta)\otimes\cdots\otimes I$,
+and maps a product state $\bigotimes_i(\cos t_i|0\rangle+\sin t_i|1\rangle)$ to another product state. Measuring a product
+state gives the bit string $b$ with probability $\prod_i p_i^{b_i}(1-p_i)^{1-b_i}$: independent bits. The algorithm is thus a
+univariate estimation-of-distribution algorithm.
+
+\textit{P2 (the gate as an update rule).} For target bit 1 and $t+\delta \le \pi/2$, using $\cos 2t = 1-2p$ and
+$\sin 2t = 2\sqrt{p(1-p)}$,
+\begin{equation}
+p' = \sin^2(t+\delta) = p\cos 2\delta + \sin^2\delta + \sqrt{p(1-p)}\,\sin 2\delta .
+\label{eq:gate}
+\end{equation}
+The linear control (PBIL) is $p' = p + s(1-p)$ with $s = \sin 2\delta$.
+
+\textit{P3 (matched control).} At $p = \tfrac12$, where every probability starts, both rules give $p' = \tfrac12 + \tfrac12\sin 2\delta$.
+
+\textit{P4 (where they differ).} As $p\to 0$ the gate's step tends to $\sin^2\delta = 0.095$, the linear step to
+$\sin 2\delta = 0.588$: the gate is slow to undo a wrong commitment. Near the right end the gate reaches the cap $c=0.98$ after
+$\lceil(\arcsin\sqrt c - t_0)/\delta\rceil$ updates, the linear rule after $\lceil \ln\frac{1-c}{1-p_0} / \ln(1-s)\rceil$.
+From $p_0=0.5$ these are 3 and 4 updates; from $0.02$, both 5 (Fig.~\ref{fig:update}). The rules therefore differ only in the
+first few updates of a bit, which predicts a small effect on tuning.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_update.pdf}
+\caption{Rotation gate and linear rule at $\delta=0.1\pi$. Left: step towards the best value as a function of $p$; the two
+are equal at $p=\tfrac12$. Right: probability of the correct bit, starting from the wrong end.}
+\label{fig:update}
+\end{figure}
+
+\textit{P5 (what a cheap trial buys).} One Hyperband iteration starts $C = 27+12+6+4 = 49$ configurations. With $c(r)$ the cost
+of training share $r$ relative to a full training, it tries $C/\sum c(r)$ configurations per full training of time, against 1
+for random search. With $c(r)=r$ this is $49/15.67 = 3.13$.
+
+All formulas are checked numerically against the implementation in \texttt{proofs.py}: P1 on a 16-amplitude state vector
+after 20 gate applications (error $1.4\times10^{-16}$), P2 on 5{,}226 $(p,\delta)$ pairs, the code's update rule bit by bit,
+the step counts by simulation, and P5 by running the scheduler with a cost-counting clock.
+
+\section{Experimental Protocol}
+
+\begin{table}[t]
+\caption{Studies}
+\label{tab:studies}
+\centering
+\begin{tabular}{@{}lp{3.6cm}l@{}}
+\toprule
+Study & Data & Budget unit \\
+\midrule
+A. Ablation & YAHPO Gym \texttt{lcbench}, \texttt{rbv2\_xgboost}~\cite{pfisterer2021}; 52 unseen datasets & full trainings \\
+B. Cost & same runs & predicted time \\
+C. Pilot & Covertype, 581{,}012 rows & 5 min \\
+D. Equal time & 8 OpenML datasets, $10^5$--$10^6$ rows & 2 or 5 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:studies} lists the studies. In A, a surrogate predicts validation accuracy, so many datasets and seeds are
+affordable. Datasets are split once into a development half, used for every design choice, and a test half; datasets that
+appear in both benchmarks are counted once, leaving 52 distinct unseen datasets. Regret is normalised so that 0 is the best known
+value and 1 the median random configuration. Each method runs 10 seeds per dataset. In D, every method gets the same wall-clock
+time per run, and a result that arrives after the limit is discarded. Methods are compared on one value per dataset with the
+Wilcoxon signed-rank test, Holm correction over the planned comparisons, and bootstrap 95\% intervals over datasets. TPE is
+Optuna's~\cite{akiba2019}. The meaning of each outcome of study D was written down before its results were seen.
+
+\section{Results}
+
+\subsection{Ablation (study A)}
+
+\begin{table}[t]
+\caption{Mean normalised regret on 52 unseen datasets (lower is better)}
+\label{tab:ablation}
+\centering
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Method & Adds & @20 & @50 \\
+\midrule
+Random search & -- & 0.316 & 0.226 \\
++ Hyperband & schedule & 0.242 & 0.185 \\
++ 64-level grid & grid & 0.220 & 0.166 \\
++ learned probabilities (PBIL) & learning & \textbf{0.205} & \textbf{0.137} \\
+\quad gate instead of linear (QEA) & gate & 0.211 & 0.144 \\
+TPE, full trainings & reference & 0.262 & 0.163 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ablation} and Fig.~\ref{fig:regret} show the ablation. Hyperband gives the largest gain, 0.074 at 20 trainings
+(Holm $p<0.001$). The grid lowers regret by a further 0.022 (post hoc, $p=0.014$). Learning is unclear at 20 trainings
+($p=0.08$ to $0.12$) and clear at 50, by 0.022 for QEA and 0.030 for PBIL ($p=0.003$ and $0.0005$, post hoc). The full QEA method
+beats random search, random search with Hyperband and TPE at 20 trainings (Holm $p\le 0.0015$); against TPE at 50 it is not
+significant (Holm $p=0.059$).
+
+The gate does not help. QEA minus PBIL is $+0.006$ at 20 trainings (95\% CI $[-0.003, +0.017]$, 25/2/25 wins/ties/losses) and
+$+0.007$ at 50 ($[-0.001, +0.016]$, Holm $p=0.20$), where positive means the gate is worse.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_regret.pdf}
+\caption{Mean normalised regret on 52 unseen datasets, 10 seeds. The two Q-bit variants (gate and linear) overlap.}
+\label{fig:regret}
+\end{figure}
+
+\textit{Each rule at its own best step.} To rule out that $0.1\pi$ merely suits the linear rule, each rule chose its step from
+$\{0.025, 0.05, 0.1, 0.2\}\pi$ on the development datasets, by a rule fixed before running. Both chose $0.1\pi$. On the test
+datasets the gate minus the linear rule is $+0.006$ at 20 ($[-0.003, +0.018]$, 25/2/25) and $+0.007$ at 50 ($[-0.001, +0.016]$,
+19/3/30); a gate gain of 0.02 is ruled out at both budgets.
+
+\subsection{Cost (studies B and C)}
+
+Counting predicted training time instead of trainings, QEA with Hyperband beats random search on 9 of 10 neural-network
+datasets ($p=0.03$) but loses on 48 of 50 XGBoost datasets ($p<0.001$), where cheap trials use fewer rows. On Covertype a
+training on $\tfrac{1}{27}$ of the rows takes 30\% of a full training, but $\tfrac{1}{27}$ of the trees takes 6\%, with rank
+correlations to full training of 0.90 and 0.81. With the measured costs, P5 gives 1.62 configurations per full training of time
+for fewer rows, 2.69 for fewer trees trained from scratch, and 3.28 for fewer trees continued when promoted: with fewer rows,
+Hyperband tries only 1.6 times as many configurations as random search, which explains the reversal. Consistent with Li et
+al.~\cite{li2016hyperband}, the saving is sublinear; this holds at our data sizes, not at the scale of~\cite{kapoor2021}.
+
+\subsection{Equal-time study with real training (study D)}
+
+\begin{table}[t]
+\caption{Equal-time study: test accuracy difference of QEA+HB, in points, mean over 8 datasets (5 seeds each)}
+\label{tab:study}
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+vs & Diff. & 95\% CI & W/L & $p$ \\
+\midrule
+PBIL + HB & $-0.07$ & $[-0.16, 0.00]$ & 2/6 & 0.75$^a$ \\
+Random + HB & $+0.04$ & $[-0.03, +0.12]$ & 5/3 & 0.77$^a$ \\
+TPE & $+0.39$ & $[-0.09, +1.29]$ & 4/4 & 0.77$^a$ \\
+DEHB (official) & $+0.02$ & $[-0.16, +0.25]$ & 3/5 & 0.95 \\
+\bottomrule
+\multicolumn{5}{@{}l}{\footnotesize $^a$ Holm-corrected over the three planned comparisons.}
+\end{tabular}
+\end{table}
+
+Study D uses 8 OpenML datasets with 100{,}968 to 1{,}025{,}009 rows, XGBoost with fewer trees and continued training,
+5 seeds, 240 runs, plus 40 runs of the official DEHB. No comparison is significant (Table~\ref{tab:study}). The gate loses to the
+linear rule on 6 of 8 datasets, with an interval at or below zero. Mean ranks (1 is best) are PBIL+HB 3.0, model-guided
+PBIL+HB 3.25, TPE 3.38, DEHB 3.5, QEA+HB 4.0, random+HB 5.0 and random search 5.88. Except on poker hand, where PBIL+HB reaches
+98.06\% and TPE 94.39\%, the best and worst of the seven methods differ by at most 0.60 points on a dataset, so these datasets
+leave little room for any tuner. By the outcomes fixed in advance, this means no evidence that learning helps beyond Hyperband
+at this scale, agreement with the theory on the gate, and no clear winner against TPE or DEHB.
+
+\section{Limitations}
+
+Study A uses predicted accuracies; study D uses one model family on one laptop GPU, with 8 datasets, and its times come from a
+shared machine. The grid, time and step-size analyses are post hoc. ``Large-scale'' here means $10^5$ to $10^6$ rows.
+One dataset (spoken Arabic digit) is classified frame by frame and stays near chance for all methods. Continued training favours
+methods that promote a configuration unchanged; DEHB mostly creates new ones, so study D compares whole methods, not samplers.
+Only tabular classification and independent Q-bits were tested; entanglement-based quantum-inspired methods were not.
+
+\section{Conclusion}
+
+In this class of algorithm, ``quantum-inspired'' means a probability per bit with a particular step rule. In tuning, that
+step rule adds nothing measurable, on 52 unseen benchmark datasets, at each rule's best step size, and in real training at
+equal time. The gains of quantum-inspired tuning come from Hyperband with genuinely cheap trials, a value grid that includes
+the range ends, and learned sampling probabilities. Practitioners can keep these and drop the quantum vocabulary.
+Code, data splits and all results: \url{https://github.com/dragyo7/Quantum-Inspired-Evolutionary-Optimization-for-Hyperparameter-Tuning-in-Large-Scale-ML-Models}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
