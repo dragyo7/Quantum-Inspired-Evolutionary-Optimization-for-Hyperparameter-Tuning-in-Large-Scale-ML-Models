@@ -325,6 +325,20 @@ Normalised regret after 20 and 50 full trainings (0 = best known, 1 = median ran
   (`results_benchmark/posthoc_views.md`).
 - **Caveat:** these accuracies are predicted by surrogate models, so real training is the check that matters.
 
+### Real training at equal time: 8 large datasets (280 runs)
+
+XGBoost, 100,968 to 1,025,009 rows, 2 or 5 minutes per run, 5 seeds. Mean test accuracy difference in points
+(`results_study/summary.md`, `results_study/dehb.md`):
+
+| Comparison | Difference | Wins/losses | Holm p |
+|---|---|---|---|
+| QEA + HB vs PBIL + HB (gate vs no gate) | −0.07 | 2/6 | 0.75 |
+| QEA + HB vs Random + HB | +0.04 | 5/3 | 0.77 |
+| QEA + HB vs TPE | +0.39 | 4/4 | 0.77 |
+| QEA + HB vs official DEHB | +0.02 | 3/5 | 0.95 (uncorrected) |
+
+No difference is significant. The gate never helps; random search ranks last. Full reasoning: [FINDINGS.md](FINDINGS.md).
+
 ### Real training: Covertype (581,012 rows, XGBoost)
 
 Budget = 10 full trainings, counted as share of training data. 3 seeds, test accuracy.

@@ -11,7 +11,8 @@ regret than random search, random search with Hyperband and TPE after 20 full tr
 the grid. The learned probabilities add a gain by 50 trainings. The rotation gate adds nothing measurable, and we show why:
 without entanglement it is only a step-size rule on independent bit probabilities. The gains depend on how cost is counted: in
 predicted training time they reverse for XGBoost on our small benchmark datasets when cheap trials use less data. Using fewer trees, and continuing them,
-cuts the cheapest trial from 30% to 6% of a full training. Equal-time study on 8 large datasets: TODO.
+cuts the cheapest trial from 30% to 6% of a full training. In real training at equal time on 8 large datasets (280 runs), the gate again does not help (it loses to the
+linear rule on 6 of 8), and no tuned method, including TPE and the official DEHB, is significantly better than another.
 
 ## 1. Contributions
 
@@ -22,7 +23,7 @@ cuts the cheapest trial from 30% to 6% of a full training. Equal-time study on 8
    a count of how many configurations Hyperband can try for a given cost of cheap trials (P5).
 3. **An open protocol** for judging such methods: matched parts, distinct unseen datasets, a fixed grid for random search too, and a
    budget in real time.
-4. **An equal-time study** with real training on 8 large datasets, including the official DEHB. TODO: running.
+4. **An equal-time study** with real training on 8 large datasets (100,968 to 1,025,009 rows), including the official DEHB.
 
 Supporting results, not claimed as new: Hyperband helps, cost can be sublinear, and fewer trees make cheap trials.
 
@@ -160,7 +161,21 @@ only 1.6 times as many configurations as random search, not 3 times.
 
 ### 5.4 Equal-time study (study D)
 
-TODO: `results_study/summary.md` and `results_study/dehb.md`.
+8 OpenML datasets, XGBoost, 2 or 5 minutes per run, 5 seeds, 240 runs plus 40 for DEHB. Results arriving after the time
+limit do not count. Differences are in accuracy points, mean over datasets, with 95% bootstrap intervals over datasets.
+
+| Main comparison (Holm over the three) | Difference | 95% CI | Wins/losses | Holm p |
+|---|---|---|---|---|
+| QEA + HB vs PBIL + HB | −0.07 | [−0.16, 0.00] | 2/6 | 0.75 |
+| QEA + HB vs random + HB | +0.04 | [−0.03, +0.12] | 5/3 | 0.77 |
+| QEA + HB vs TPE | +0.39 | [−0.09, +1.29] | 4/4 | 0.77 |
+| QEA + HB vs DEHB (separate, uncorrected) | +0.02 | [−0.16, +0.25] | 3/5 | 0.95 |
+
+Mean ranks: PBIL + HB 3.0, model-guided PBIL + HB 3.25, TPE 3.38, DEHB 3.5, QEA + HB 4.0, random + HB 5.0, random 5.88.
+By section 6 these read: no evidence that learning helps beyond Hyperband at this scale, agreement with section 3 on the
+gate (it is never better and its interval sits at or below zero), and no clear winner against TPE or DEHB. Except on poker
+hand (where PBIL + HB reached 98.06% and TPE 94.39%), the best and worst of the seven methods differ by at most 0.60 points on any dataset, so
+these datasets leave little room for any tuner. Per-dataset tables: `results_study/summary.md`, `results_study/dehb.md`.
 
 ### 5.4b Each rule at its own best step (post-hoc, rule fixed before running)
 

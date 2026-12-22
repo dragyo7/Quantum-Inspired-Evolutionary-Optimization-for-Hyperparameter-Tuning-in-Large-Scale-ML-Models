@@ -26,3 +26,250 @@
 {'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.95862, 'test_acc': 0.95708, 'seconds': 124.6, 'n_configs': 147, 'n_full': 20}
 {'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.95865, 'test_acc': 0.95681, 'seconds': 124.1, 'n_configs': 174, 'n_full': 24}
 {'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'random/full', 'seed': 0, 'budget': '2 min', 'val_acc': 0.95854, 'test_acc': 0.95642, 'seconds': 121.6, 'n_configs': 109, 'n_full': 108}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 0, 'budget': '2 min', 'val_acc': 0.95896, 'test_acc': 0.95654, 'seconds': 124.0, 'n_configs': 65, 'n_full': 64}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'random/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.95711, 'test_acc': 0.95584, 'seconds': 123.8, 'n_configs': 223, 'n_full': 32}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.95896, 'test_acc': 0.95642, 'seconds': 122.8, 'n_configs': 174, 'n_full': 24}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.59707, 'test_acc': 0.59673, 'seconds': 123.1, 'n_configs': 125, 'n_full': 16}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'random/full', 'seed': 0, 'budget': '2 min', 'val_acc': 0.59648, 'test_acc': 0.59576, 'seconds': 124.8, 'n_configs': 66, 'n_full': 65}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 0, 'budget': '2 min', 'val_acc': 0.59775, 'test_acc': 0.5993, 'seconds': 124.5, 'n_configs': 58, 'n_full': 57}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'random/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.59619, 'test_acc': 0.59338, 'seconds': 122.5, 'n_configs': 125, 'n_full': 16}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.59333, 'test_acc': 0.59318, 'seconds': 122.0, 'n_configs': 125, 'n_full': 16}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.59333, 'test_acc': 0.59318, 'seconds': 123.1, 'n_configs': 98, 'n_full': 13}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'random/full', 'seed': 0, 'budget': '2 min', 'val_acc': 0.59721, 'test_acc': 0.59639, 'seconds': 128.3, 'n_configs': 25, 'n_full': 24}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 0, 'budget': '2 min', 'val_acc': 0.59662, 'test_acc': 0.59738, 'seconds': 128.3, 'n_configs': 23, 'n_full': 22}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'random/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.595, 'test_acc': 0.59379, 'seconds': 124.3, 'n_configs': 88, 'n_full': 9}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.59416, 'test_acc': 0.59556, 'seconds': 123.3, 'n_configs': 88, 'n_full': 9}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.59461, 'test_acc': 0.59728, 'seconds': 123.8, 'n_configs': 88, 'n_full': 9}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.59628, 'test_acc': 0.59851, 'seconds': 127.2, 'n_configs': 76, 'n_full': 8}
+{'data': 'fars', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 0, 'budget': '2 min', 'val_acc': 0.80732, 'test_acc': 0.80049, 'seconds': 137.4, 'n_configs': 20, 'n_full': 19}
+{'data': 'fars', 'model': 'xgboost', 'method': 'random/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.80737, 'test_acc': 0.80103, 'seconds': 132.0, 'n_configs': 76, 'n_full': 8}
+{'data': 'fars', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.80762, 'test_acc': 0.80024, 'seconds': 124.6, 'n_configs': 76, 'n_full': 8}
+{'data': 'fars', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.80737, 'test_acc': 0.80291, 'seconds': 133.9, 'n_configs': 76, 'n_full': 8}
+{'data': 'fars', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 0, 'budget': '2 min', 'val_acc': 0.80846, 'test_acc': 0.80143, 'seconds': 126.2, 'n_configs': 76, 'n_full': 8}
+{'data': 'fars', 'model': 'xgboost', 'method': 'random/full', 'seed': 0, 'budget': '2 min', 'val_acc': 0.80687, 'test_acc': 0.79865, 'seconds': 124.8, 'n_configs': 17, 'n_full': 16}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 1, 'budget': '5 min', 'val_acc': 0.76689, 'test_acc': 0.76659, 'seconds': 433.8, 'n_configs': 22, 'n_full': 21}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'random/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.76484, 'test_acc': 0.76602, 'seconds': 406.8, 'n_configs': 39, 'n_full': 1}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.76664, 'test_acc': 0.76665, 'seconds': 396.8, 'n_configs': 39, 'n_full': 1}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.76664, 'test_acc': 0.76665, 'seconds': 363.6, 'n_configs': 39, 'n_full': 1}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.76664, 'test_acc': 0.76665, 'seconds': 340.9, 'n_configs': 49, 'n_full': 4}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'random/full', 'seed': 1, 'budget': '5 min', 'val_acc': 0.76541, 'test_acc': 0.76546, 'seconds': 379.3, 'n_configs': 16, 'n_full': 15}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'random/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.92164, 'test_acc': 0.92438, 'seconds': 350.1, 'n_configs': 49, 'n_full': 4}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.92173, 'test_acc': 0.9233, 'seconds': 330.6, 'n_configs': 76, 'n_full': 8}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.92173, 'test_acc': 0.9233, 'seconds': 330.8, 'n_configs': 88, 'n_full': 9}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.92173, 'test_acc': 0.9233, 'seconds': 329.9, 'n_configs': 76, 'n_full': 8}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'random/full', 'seed': 1, 'budget': '5 min', 'val_acc': 0.92092, 'test_acc': 0.9224, 'seconds': 338.2, 'n_configs': 19, 'n_full': 18}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 1, 'budget': '5 min', 'val_acc': 0.9226, 'test_acc': 0.92418, 'seconds': 323.5, 'n_configs': 16, 'n_full': 15}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.82007, 'test_acc': 0.94327, 'seconds': 478.9, 'n_configs': 27, 'n_full': 0}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.82007, 'test_acc': 0.94327, 'seconds': 392.0, 'n_configs': 27, 'n_full': 0}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.93361, 'test_acc': 0.94327, 'seconds': 334.2, 'n_configs': 39, 'n_full': 1}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'random/full', 'seed': 1, 'budget': '5 min', 'val_acc': 0.97645, 'test_acc': 0.9822, 'seconds': 356.4, 'n_configs': 17, 'n_full': 16}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 1, 'budget': '5 min', 'val_acc': 0.89013, 'test_acc': 0.86345, 'seconds': 415.0, 'n_configs': 5, 'n_full': 4}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'random/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.97641, 'test_acc': 0.9822, 'seconds': 493.0, 'n_configs': 39, 'n_full': 1}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.12989, 'test_acc': 0.14074, 'seconds': 456.0, 'n_configs': 27, 'n_full': 0}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.13848, 'test_acc': 0.14074, 'seconds': 385.1, 'n_configs': 39, 'n_full': 1}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'random/full', 'seed': 1, 'budget': '5 min', 'val_acc': 0.14292, 'test_acc': 0.14976, 'seconds': 366.3, 'n_configs': 6, 'n_full': 5}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 1, 'budget': '5 min', 'val_acc': 0.14224, 'test_acc': 0.14886, 'seconds': 496.2, 'n_configs': 5, 'n_full': 4}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'random/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.13316, 'test_acc': 0.15361, 'seconds': 466.6, 'n_configs': 27, 'n_full': 0}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 1, 'budget': '5 min', 'val_acc': 0.14543, 'test_acc': 0.1527, 'seconds': 331.7, 'n_configs': 76, 'n_full': 8}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.9585, 'test_acc': 0.95765, 'seconds': 122.3, 'n_configs': 186, 'n_full': 25}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'random/full', 'seed': 1, 'budget': '2 min', 'val_acc': 0.95796, 'test_acc': 0.95769, 'seconds': 121.8, 'n_configs': 93, 'n_full': 92}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 1, 'budget': '2 min', 'val_acc': 0.95904, 'test_acc': 0.95912, 'seconds': 127.5, 'n_configs': 53, 'n_full': 52}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'random/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.95746, 'test_acc': 0.95588, 'seconds': 123.3, 'n_configs': 147, 'n_full': 20}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.95758, 'test_acc': 0.95619, 'seconds': 122.5, 'n_configs': 137, 'n_full': 17}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.9575, 'test_acc': 0.95792, 'seconds': 122.7, 'n_configs': 147, 'n_full': 23}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'random/full', 'seed': 1, 'budget': '2 min', 'val_acc': 0.59736, 'test_acc': 0.59444, 'seconds': 124.7, 'n_configs': 52, 'n_full': 51}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 1, 'budget': '2 min', 'val_acc': 0.59872, 'test_acc': 0.59464, 'seconds': 123.4, 'n_configs': 43, 'n_full': 42}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'random/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.59668, 'test_acc': 0.59444, 'seconds': 124.3, 'n_configs': 98, 'n_full': 12}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.5993, 'test_acc': 0.59459, 'seconds': 124.2, 'n_configs': 94, 'n_full': 10}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.59687, 'test_acc': 0.59396, 'seconds': 136.6, 'n_configs': 45, 'n_full': 2}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.59687, 'test_acc': 0.59396, 'seconds': 137.6, 'n_configs': 45, 'n_full': 2}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 1, 'budget': '2 min', 'val_acc': 0.59667, 'test_acc': 0.59453, 'seconds': 232.6, 'n_configs': 3, 'n_full': 2}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'random/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.59804, 'test_acc': 0.59251, 'seconds': 189.2, 'n_configs': 27, 'n_full': 0}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.5977, 'test_acc': 0.59418, 'seconds': 190.6, 'n_configs': 27, 'n_full': 0}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.59303, 'test_acc': 0.59418, 'seconds': 168.0, 'n_configs': 39, 'n_full': 1}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.59303, 'test_acc': 0.59418, 'seconds': 138.0, 'n_configs': 49, 'n_full': 4}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'random/full', 'seed': 1, 'budget': '2 min', 'val_acc': 0.59225, 'test_acc': 0.59006, 'seconds': 143.2, 'n_configs': 5, 'n_full': 4}
+{'data': 'fars', 'model': 'xgboost', 'method': 'random/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.80266, 'test_acc': 0.80252, 'seconds': 233.9, 'n_configs': 27, 'n_full': 0}
+{'data': 'fars', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.80053, 'test_acc': 0.80182, 'seconds': 226.6, 'n_configs': 27, 'n_full': 0}
+{'data': 'fars', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.79444, 'test_acc': 0.80118, 'seconds': 191.5, 'n_configs': 39, 'n_full': 1}
+{'data': 'fars', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 1, 'budget': '2 min', 'val_acc': 0.79444, 'test_acc': 0.80118, 'seconds': 127.7, 'n_configs': 39, 'n_full': 1}
+{'data': 'fars', 'model': 'xgboost', 'method': 'random/full', 'seed': 1, 'budget': '2 min', 'val_acc': 0.79573, 'test_acc': 0.80341, 'seconds': 209.4, 'n_configs': 4, 'n_full': 3}
+{'data': 'fars', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 1, 'budget': '2 min', 'val_acc': 0.80247, 'test_acc': 0.80772, 'seconds': 311.4, 'n_configs': 3, 'n_full': 2}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'random/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.76548, 'test_acc': 0.76606, 'seconds': 417.2, 'n_configs': 45, 'n_full': 2}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.76477, 'test_acc': 0.76592, 'seconds': 376.5, 'n_configs': 39, 'n_full': 1}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.76477, 'test_acc': 0.76592, 'seconds': 321.7, 'n_configs': 45, 'n_full': 2}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.76477, 'test_acc': 0.76592, 'seconds': 1198.4, 'n_configs': 39, 'n_full': 1}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'random/full', 'seed': 2, 'budget': '5 min', 'val_acc': 0.76559, 'test_acc': 0.76599, 'seconds': 314.9, 'n_configs': 44, 'n_full': 43}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 2, 'budget': '5 min', 'val_acc': 0.76556, 'test_acc': 0.76586, 'seconds': 318.5, 'n_configs': 36, 'n_full': 35}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.92263, 'test_acc': 0.92351, 'seconds': 305.6, 'n_configs': 174, 'n_full': 24}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.92272, 'test_acc': 0.92411, 'seconds': 308.2, 'n_configs': 174, 'n_full': 24}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.92281, 'test_acc': 0.92447, 'seconds': 309.8, 'n_configs': 137, 'n_full': 17}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'random/full', 'seed': 2, 'budget': '5 min', 'val_acc': 0.92213, 'test_acc': 0.92284, 'seconds': 311.4, 'n_configs': 91, 'n_full': 90}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 2, 'budget': '5 min', 'val_acc': 0.92398, 'test_acc': 0.92539, 'seconds': 313.7, 'n_configs': 60, 'n_full': 59}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'random/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.92332, 'test_acc': 0.92443, 'seconds': 313.2, 'n_configs': 196, 'n_full': 30}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.98626, 'test_acc': 0.99223, 'seconds': 338.7, 'n_configs': 76, 'n_full': 8}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.99002, 'test_acc': 0.99357, 'seconds': 326.6, 'n_configs': 76, 'n_full': 8}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'random/full', 'seed': 2, 'budget': '5 min', 'val_acc': 0.93852, 'test_acc': 0.92368, 'seconds': 332.6, 'n_configs': 36, 'n_full': 35}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 2, 'budget': '5 min', 'val_acc': 0.97072, 'test_acc': 0.97726, 'seconds': 328.8, 'n_configs': 24, 'n_full': 23}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'random/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.9571, 'test_acc': 0.95962, 'seconds': 311.3, 'n_configs': 94, 'n_full': 10}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.98318, 'test_acc': 0.98725, 'seconds': 344.0, 'n_configs': 76, 'n_full': 8}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.1509, 'test_acc': 0.15787, 'seconds': 344.3, 'n_configs': 94, 'n_full': 10}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'random/full', 'seed': 2, 'budget': '5 min', 'val_acc': 0.1448, 'test_acc': 0.14592, 'seconds': 318.2, 'n_configs': 49, 'n_full': 48}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 2, 'budget': '5 min', 'val_acc': 0.15063, 'test_acc': 0.15574, 'seconds': 350.4, 'n_configs': 23, 'n_full': 22}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'random/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.15238, 'test_acc': 0.15859, 'seconds': 337.4, 'n_configs': 98, 'n_full': 14}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.14982, 'test_acc': 0.15424, 'seconds': 359.6, 'n_configs': 76, 'n_full': 8}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 2, 'budget': '5 min', 'val_acc': 0.14947, 'test_acc': 0.15766, 'seconds': 322.1, 'n_configs': 76, 'n_full': 8}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'random/full', 'seed': 2, 'budget': '2 min', 'val_acc': 0.95715, 'test_acc': 0.95869, 'seconds': 123.6, 'n_configs': 110, 'n_full': 109}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 2, 'budget': '2 min', 'val_acc': 0.95827, 'test_acc': 0.95773, 'seconds': 122.8, 'n_configs': 64, 'n_full': 63}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'random/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.95835, 'test_acc': 0.95985, 'seconds': 123.6, 'n_configs': 196, 'n_full': 30}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.95769, 'test_acc': 0.959, 'seconds': 123.1, 'n_configs': 147, 'n_full': 22}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.95715, 'test_acc': 0.95577, 'seconds': 124.5, 'n_configs': 147, 'n_full': 21}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.95812, 'test_acc': 0.95958, 'seconds': 125.2, 'n_configs': 147, 'n_full': 21}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 2, 'budget': '2 min', 'val_acc': 0.59974, 'test_acc': 0.59211, 'seconds': 124.6, 'n_configs': 55, 'n_full': 54}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'random/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.59571, 'test_acc': 0.58784, 'seconds': 122.9, 'n_configs': 125, 'n_full': 16}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.59964, 'test_acc': 0.59522, 'seconds': 123.2, 'n_configs': 98, 'n_full': 14}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.59974, 'test_acc': 0.59503, 'seconds': 123.5, 'n_configs': 98, 'n_full': 14}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.596, 'test_acc': 0.58925, 'seconds': 123.1, 'n_configs': 94, 'n_full': 10}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'random/full', 'seed': 2, 'budget': '2 min', 'val_acc': 0.59818, 'test_acc': 0.59299, 'seconds': 123.5, 'n_configs': 65, 'n_full': 64}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'random/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.59598, 'test_acc': 0.60086, 'seconds': 126.0, 'n_configs': 76, 'n_full': 8}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.59387, 'test_acc': 0.5988, 'seconds': 124.6, 'n_configs': 76, 'n_full': 8}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.59392, 'test_acc': 0.59944, 'seconds': 128.1, 'n_configs': 76, 'n_full': 8}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.59357, 'test_acc': 0.60273, 'seconds': 129.2, 'n_configs': 76, 'n_full': 8}
+[20-12-2026 21:50:03.18] study 
+^C[20-12-2026 21:53:04.71] study 
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'random/full', 'seed': 2, 'budget': '2 min', 'val_acc': 0.59524, 'test_acc': 0.59885, 'seconds': 128.5, 'n_configs': 36, 'n_full': 35}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 2, 'budget': '2 min', 'val_acc': 0.59534, 'test_acc': 0.59576, 'seconds': 136.7, 'n_configs': 26, 'n_full': 25}
+{'data': 'fars', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.8044, 'test_acc': 0.80405, 'seconds': 125.4, 'n_configs': 88, 'n_full': 9}
+{'data': 'fars', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.80385, 'test_acc': 0.80469, 'seconds': 129.5, 'n_configs': 76, 'n_full': 8}
+{'data': 'fars', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.80346, 'test_acc': 0.80509, 'seconds': 131.4, 'n_configs': 49, 'n_full': 7}
+{'data': 'fars', 'model': 'xgboost', 'method': 'random/full', 'seed': 2, 'budget': '2 min', 'val_acc': 0.80643, 'test_acc': 0.80524, 'seconds': 130.1, 'n_configs': 31, 'n_full': 30}
+{'data': 'fars', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 2, 'budget': '2 min', 'val_acc': 0.80702, 'test_acc': 0.80474, 'seconds': 133.4, 'n_configs': 23, 'n_full': 22}
+{'data': 'fars', 'model': 'xgboost', 'method': 'random/hb', 'seed': 2, 'budget': '2 min', 'val_acc': 0.8038, 'test_acc': 0.80549, 'seconds': 129.4, 'n_configs': 88, 'n_full': 9}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.76536, 'test_acc': 0.76753, 'seconds': 337.8, 'n_configs': 76, 'n_full': 8}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.76563, 'test_acc': 0.76683, 'seconds': 319.5, 'n_configs': 76, 'n_full': 8}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.7659, 'test_acc': 0.76818, 'seconds': 324.9, 'n_configs': 76, 'n_full': 8}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'random/full', 'seed': 3, 'budget': '5 min', 'val_acc': 0.76467, 'test_acc': 0.76651, 'seconds': 316.8, 'n_configs': 33, 'n_full': 32}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 3, 'budget': '5 min', 'val_acc': 0.76477, 'test_acc': 0.76616, 'seconds': 322.6, 'n_configs': 28, 'n_full': 27}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'random/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.7646, 'test_acc': 0.76633, 'seconds': 312.3, 'n_configs': 98, 'n_full': 12}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.9225, 'test_acc': 0.92478, 'seconds': 310.9, 'n_configs': 143, 'n_full': 18}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.92338, 'test_acc': 0.92513, 'seconds': 306.8, 'n_configs': 174, 'n_full': 24}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'random/full', 'seed': 3, 'budget': '5 min', 'val_acc': 0.91995, 'test_acc': 0.92263, 'seconds': 305.9, 'n_configs': 103, 'n_full': 102}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 3, 'budget': '5 min', 'val_acc': 0.92386, 'test_acc': 0.92621, 'seconds': 309.1, 'n_configs': 64, 'n_full': 63}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'random/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.92153, 'test_acc': 0.9237, 'seconds': 307.5, 'n_configs': 196, 'n_full': 28}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.9225, 'test_acc': 0.92511, 'seconds': 312.4, 'n_configs': 147, 'n_full': 23}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.98888, 'test_acc': 0.99284, 'seconds': 329.8, 'n_configs': 76, 'n_full': 8}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'random/full', 'seed': 3, 'budget': '5 min', 'val_acc': 0.99115, 'test_acc': 0.99438, 'seconds': 328.3, 'n_configs': 27, 'n_full': 26}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 3, 'budget': '5 min', 'val_acc': 0.94722, 'test_acc': 0.94905, 'seconds': 343.4, 'n_configs': 18, 'n_full': 17}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'random/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.99185, 'test_acc': 0.99438, 'seconds': 326.1, 'n_configs': 94, 'n_full': 10}
+[22-12-2026  4:06:50.19] study 
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.98611, 'test_acc': 0.99175, 'seconds': 327.4, 'n_configs': 76, 'n_full': 8}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.98611, 'test_acc': 0.99175, 'seconds': 327.2, 'n_configs': 76, 'n_full': 8}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'random/full', 'seed': 3, 'budget': '5 min', 'val_acc': 0.14416, 'test_acc': 0.15299, 'seconds': 331.2, 'n_configs': 38, 'n_full': 37}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 3, 'budget': '5 min', 'val_acc': 0.14233, 'test_acc': 0.14514, 'seconds': 351.2, 'n_configs': 20, 'n_full': 19}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'random/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.14702, 'test_acc': 0.15099, 'seconds': 346.8, 'n_configs': 94, 'n_full': 10}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.15075, 'test_acc': 0.15532, 'seconds': 330.0, 'n_configs': 76, 'n_full': 8}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.14875, 'test_acc': 0.15532, 'seconds': 330.0, 'n_configs': 76, 'n_full': 8}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 3, 'budget': '5 min', 'val_acc': 0.14816, 'test_acc': 0.15357, 'seconds': 333.8, 'n_configs': 88, 'n_full': 9}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 3, 'budget': '2 min', 'val_acc': 0.96027, 'test_acc': 0.958, 'seconds': 124.6, 'n_configs': 60, 'n_full': 59}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'random/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.95889, 'test_acc': 0.95665, 'seconds': 123.3, 'n_configs': 196, 'n_full': 29}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.95946, 'test_acc': 0.95738, 'seconds': 125.7, 'n_configs': 147, 'n_full': 22}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.95908, 'test_acc': 0.95842, 'seconds': 122.8, 'n_configs': 174, 'n_full': 24}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.95985, 'test_acc': 0.9585, 'seconds': 123.5, 'n_configs': 174, 'n_full': 24}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'random/full', 'seed': 3, 'budget': '2 min', 'val_acc': 0.95889, 'test_acc': 0.95665, 'seconds': 123.7, 'n_configs': 120, 'n_full': 119}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'random/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.59313, 'test_acc': 0.59211, 'seconds': 121.9, 'n_configs': 137, 'n_full': 17}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.59376, 'test_acc': 0.59658, 'seconds': 122.9, 'n_configs': 125, 'n_full': 16}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.59308, 'test_acc': 0.59478, 'seconds': 122.3, 'n_configs': 125, 'n_full': 16}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.5941, 'test_acc': 0.59794, 'seconds': 123.1, 'n_configs': 125, 'n_full': 16}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'random/full', 'seed': 3, 'budget': '2 min', 'val_acc': 0.59158, 'test_acc': 0.59401, 'seconds': 124.6, 'n_configs': 73, 'n_full': 72}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 3, 'budget': '2 min', 'val_acc': 0.59284, 'test_acc': 0.59512, 'seconds': 121.9, 'n_configs': 95, 'n_full': 94}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.59578, 'test_acc': 0.59551, 'seconds': 133.8, 'n_configs': 76, 'n_full': 8}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.59603, 'test_acc': 0.59521, 'seconds': 130.6, 'n_configs': 76, 'n_full': 8}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.5948, 'test_acc': 0.59374, 'seconds': 126.8, 'n_configs': 76, 'n_full': 8}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'random/full', 'seed': 3, 'budget': '2 min', 'val_acc': 0.59598, 'test_acc': 0.59354, 'seconds': 129.3, 'n_configs': 30, 'n_full': 29}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 3, 'budget': '2 min', 'val_acc': 0.59519, 'test_acc': 0.59502, 'seconds': 127.6, 'n_configs': 29, 'n_full': 28}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'random/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.59544, 'test_acc': 0.59467, 'seconds': 125.4, 'n_configs': 88, 'n_full': 9}
+{'data': 'fars', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.80167, 'test_acc': 0.79994, 'seconds': 127.8, 'n_configs': 76, 'n_full': 8}
+{'data': 'fars', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.80202, 'test_acc': 0.79969, 'seconds': 126.6, 'n_configs': 76, 'n_full': 8}
+{'data': 'fars', 'model': 'xgboost', 'method': 'random/full', 'seed': 3, 'budget': '2 min', 'val_acc': 0.80296, 'test_acc': 0.80133, 'seconds': 127.7, 'n_configs': 25, 'n_full': 24}
+{'data': 'fars', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 3, 'budget': '2 min', 'val_acc': 0.80247, 'test_acc': 0.80044, 'seconds': 126.5, 'n_configs': 28, 'n_full': 27}
+{'data': 'fars', 'model': 'xgboost', 'method': 'random/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.80331, 'test_acc': 0.80029, 'seconds': 123.6, 'n_configs': 88, 'n_full': 9}
+{'data': 'fars', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 3, 'budget': '2 min', 'val_acc': 0.80167, 'test_acc': 0.79969, 'seconds': 130.5, 'n_configs': 76, 'n_full': 8}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.76635, 'test_acc': 0.76517, 'seconds': 319.5, 'n_configs': 98, 'n_full': 12}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.76559, 'test_acc': 0.76381, 'seconds': 309.8, 'n_configs': 137, 'n_full': 17}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'random/full', 'seed': 4, 'budget': '5 min', 'val_acc': 0.76652, 'test_acc': 0.76487, 'seconds': 312.0, 'n_configs': 33, 'n_full': 32}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 4, 'budget': '5 min', 'val_acc': 0.76581, 'test_acc': 0.76484, 'seconds': 325.4, 'n_configs': 28, 'n_full': 27}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'random/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.76602, 'test_acc': 0.76623, 'seconds': 319.2, 'n_configs': 98, 'n_full': 15}
+{'data': 'hls4ml_jets', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.76666, 'test_acc': 0.76572, 'seconds': 315.6, 'n_configs': 98, 'n_full': 12}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.92223, 'test_acc': 0.9231, 'seconds': 310.9, 'n_configs': 147, 'n_full': 20}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'random/full', 'seed': 4, 'budget': '5 min', 'val_acc': 0.92328, 'test_acc': 0.9241, 'seconds': 308.0, 'n_configs': 106, 'n_full': 105}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 4, 'budget': '5 min', 'val_acc': 0.92342, 'test_acc': 0.92419, 'seconds': 308.8, 'n_configs': 81, 'n_full': 80}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'random/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.92122, 'test_acc': 0.9226, 'seconds': 305.2, 'n_configs': 223, 'n_full': 32}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.92278, 'test_acc': 0.92383, 'seconds': 307.2, 'n_configs': 174, 'n_full': 24}
+{'data': 'klaverjas', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.92251, 'test_acc': 0.92357, 'seconds': 315.1, 'n_configs': 143, 'n_full': 19}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'random/full', 'seed': 4, 'budget': '5 min', 'val_acc': 0.94745, 'test_acc': 0.95046, 'seconds': 329.2, 'n_configs': 26, 'n_full': 25}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 4, 'budget': '5 min', 'val_acc': 0.97698, 'test_acc': 0.9798, 'seconds': 338.0, 'n_configs': 21, 'n_full': 20}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'random/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.95567, 'test_acc': 0.96263, 'seconds': 326.2, 'n_configs': 94, 'n_full': 10}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.98263, 'test_acc': 0.98833, 'seconds': 332.5, 'n_configs': 88, 'n_full': 9}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.97518, 'test_acc': 0.98418, 'seconds': 342.2, 'n_configs': 88, 'n_full': 9}
+{'data': 'poker_hand', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.96579, 'test_acc': 0.9706, 'seconds': 344.4, 'n_configs': 88, 'n_full': 9}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 4, 'budget': '5 min', 'val_acc': 0.14767, 'test_acc': 0.15299, 'seconds': 349.8, 'n_configs': 22, 'n_full': 21}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'random/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.14102, 'test_acc': 0.14693, 'seconds': 318.6, 'n_configs': 125, 'n_full': 16}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.14666, 'test_acc': 0.15382, 'seconds': 346.0, 'n_configs': 76, 'n_full': 8}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.14507, 'test_acc': 0.14947, 'seconds': 344.6, 'n_configs': 76, 'n_full': 8}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 4, 'budget': '5 min', 'val_acc': 0.14442, 'test_acc': 0.15335, 'seconds': 338.5, 'n_configs': 88, 'n_full': 9}
+{'data': 'spoken_digit', 'model': 'xgboost', 'method': 'random/full', 'seed': 4, 'budget': '5 min', 'val_acc': 0.14144, 'test_acc': 0.14693, 'seconds': 330.1, 'n_configs': 37, 'n_full': 36}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'random/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.95854, 'test_acc': 0.95742, 'seconds': 123.0, 'n_configs': 245, 'n_full': 38}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.95796, 'test_acc': 0.95815, 'seconds': 122.0, 'n_configs': 223, 'n_full': 32}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.95785, 'test_acc': 0.95542, 'seconds': 124.0, 'n_configs': 192, 'n_full': 26}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.95939, 'test_acc': 0.95915, 'seconds': 122.7, 'n_configs': 174, 'n_full': 24}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'random/full', 'seed': 4, 'budget': '2 min', 'val_acc': 0.95904, 'test_acc': 0.95765, 'seconds': 123.0, 'n_configs': 126, 'n_full': 125}
+{'data': 'airline_satisfaction', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 4, 'budget': '2 min', 'val_acc': 0.96089, 'test_acc': 0.95908, 'seconds': 123.4, 'n_configs': 61, 'n_full': 60}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.59483, 'test_acc': 0.59639, 'seconds': 122.4, 'n_configs': 125, 'n_full': 16}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.59381, 'test_acc': 0.59881, 'seconds': 121.9, 'n_configs': 137, 'n_full': 17}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.59551, 'test_acc': 0.59974, 'seconds': 123.9, 'n_configs': 125, 'n_full': 16}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'random/full', 'seed': 4, 'budget': '2 min', 'val_acc': 0.59469, 'test_acc': 0.59697, 'seconds': 123.5, 'n_configs': 66, 'n_full': 65}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 4, 'budget': '2 min', 'val_acc': 0.59823, 'test_acc': 0.5977, 'seconds': 124.0, 'n_configs': 72, 'n_full': 71}
+{'data': 'dota2', 'model': 'xgboost', 'method': 'random/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.59503, 'test_acc': 0.59852, 'seconds': 122.7, 'n_configs': 137, 'n_full': 17}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.595, 'test_acc': 0.59502, 'seconds': 124.0, 'n_configs': 88, 'n_full': 9}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.59529, 'test_acc': 0.59571, 'seconds': 125.3, 'n_configs': 94, 'n_full': 10}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'random/full', 'seed': 4, 'budget': '2 min', 'val_acc': 0.59583, 'test_acc': 0.59659, 'seconds': 123.5, 'n_configs': 27, 'n_full': 26}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 4, 'budget': '2 min', 'val_acc': 0.59642, 'test_acc': 0.59811, 'seconds': 127.2, 'n_configs': 32, 'n_full': 31}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'random/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.59416, 'test_acc': 0.596, 'seconds': 123.2, 'n_configs': 88, 'n_full': 9}
+{'data': 'diabetes130', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.59524, 'test_acc': 0.59443, 'seconds': 124.5, 'n_configs': 88, 'n_full': 9}
+{'data': 'fars', 'model': 'xgboost', 'method': 'gpbil/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.80499, 'test_acc': 0.80153, 'seconds': 129.0, 'n_configs': 88, 'n_full': 9}
+{'data': 'fars', 'model': 'xgboost', 'method': 'random/full', 'seed': 4, 'budget': '2 min', 'val_acc': 0.80638, 'test_acc': 0.80212, 'seconds': 126.0, 'n_configs': 23, 'n_full': 22}
+{'data': 'fars', 'model': 'xgboost', 'method': 'tpe/full', 'seed': 4, 'budget': '2 min', 'val_acc': 0.80747, 'test_acc': 0.80123, 'seconds': 128.1, 'n_configs': 24, 'n_full': 23}
+{'data': 'fars', 'model': 'xgboost', 'method': 'random/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.80677, 'test_acc': 0.80148, 'seconds': 131.2, 'n_configs': 88, 'n_full': 9}
+{'data': 'fars', 'model': 'xgboost', 'method': 'pbil/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.8042, 'test_acc': 0.80053, 'seconds': 127.7, 'n_configs': 76, 'n_full': 8}
+{'data': 'fars', 'model': 'xgboost', 'method': 'qea/hb', 'seed': 4, 'budget': '2 min', 'val_acc': 0.80306, 'test_acc': 0.80024, 'seconds': 124.1, 'n_configs': 76, 'n_full': 8}
+# Equal-time study: 8 datasets, 240 runs
+
+Test accuracy, mean over seeds:
+
+| data | random/full | tpe/full | random/hb | pbil/hb | qea/hb | gpbil/hb |
+|---|---|---|---|---|---|---|
+| airline_satisfaction | 0.9574 | 0.9581 | 0.9571 | 0.9574 | 0.9569 | 0.9583 |
+| diabetes130 | 0.5951 | 0.5962 | 0.5956 | 0.5957 | 0.5962 | 0.597 |
+| dota2 | 0.5948 | 0.5958 | 0.5933 | 0.5952 | 0.5952 | 0.5955 |
+| fars | 0.8021 | 0.8029 | 0.8022 | 0.8013 | 0.8018 | 0.8018 |
+| hls4ml_jets | 0.7659 | 0.7662 | 0.7659 | 0.7666 | 0.7663 | 0.7662 |
+| klaverjas | 0.923 | 0.925 | 0.9235 | 0.9246 | 0.9236 | 0.9244 |
+| poker_hand | 0.963 | 0.9439 | 0.9766 | 0.9806 | 0.9786 | 0.9736 |
+| spoken_digit | 0.1498 | 0.1507 | 0.1528 | 0.1546 | 0.1515 | 0.1514 |
+
+Mean rank (1 = best): {'random/full': 5.0, 'tpe/full': 2.88, 'random/hb': 4.25, 'pbil/hb': 2.62, 'qea/hb': 3.38, 'gpbil/hb': 2.88}
+
+Spread between seeds (std): {'gpbil/hb': 0.0051, 'pbil/hb': 0.0039, 'qea/hb': 0.0045, 'random/full': 0.0051, 'random/hb': 0.0039, 'tpe/full': 0.0077}
+
+| comparison | mean gain (points) | win/tie/loss | p | p_holm |
+|---|---|---|---|---|
+| qea/hb vs random/hb | +0.04 | 5/0/3 | 0.38 | 0.77 |
+| qea/hb vs pbil/hb | -0.07 | 2/0/6 | 0.25 | 0.75 |
+| qea/hb vs tpe/full | +0.39 | 4/0/4 | 0.74 | 0.77 |
+| gpbil/hb vs qea/hb | -0.02 | 4/0/4 | 0.64 | exploratory |
+| gpbil/hb vs pbil/hb | -0.10 | 4/0/4 | 0.95 | exploratory |
+| gpbil/hb vs random/hb | +0.02 | 5/0/3 | 0.74 | exploratory |
+| gpbil/hb vs tpe/full | +0.37 | 5/0/3 | 0.64 | exploratory |
+| qea/hb vs random/full | +0.24 | 6/0/2 | 0.11 | exploratory |
+| random/hb vs random/full | +0.19 | 5/0/3 | 0.38 | exploratory |
+

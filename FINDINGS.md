@@ -2,7 +2,7 @@
 
 Project: *Quantum-Inspired Evolutionary Optimization for Hyperparameter Tuning in Large-Scale ML Models.*
 Written 2026-12-20. Every formula below is checked numerically by `python proofs.py`, against the project's own code.
-Section 4 still has TODO entries: those experiments are running (`run_all.bat`).
+All experiments finished on 2026-12-22.
 
 ---
 
@@ -13,7 +13,9 @@ Section 4 still has TODO entries: those experiments are running (`run_all.bat`).
 cheaply and finishing only the good ones (Hyperband), (2) a fixed grid of values that includes the ends of each range, and
 (3) learning which values worked before. We prove mathematically that the "qubits" here are just probabilities, so the gate
 can only be a different step size. We measure that this step size makes no useful difference, and we show when cheap trials
-stop being cheap.
+stop being cheap. In real training on 8 large datasets with equal time for every method, the gate again
+did not help, and no tuner (ours, TPE or DEHB) was clearly better than the others: on most of these datasets tuning only
+moves accuracy by a few tenths of a point.
 
 **Status of each claim**
 
@@ -26,7 +28,7 @@ stop being cheap.
 | 5 | It makes no useful difference: at most 0.003 regret, against 0.074 for Hyperband | 52 unseen benchmark datasets | **Supported** |
 | 6 | Hyperband, the grid and learning give the gains, in that order | Same benchmark | **Supported** (grid and learning: post-hoc) |
 | 7 | Hyperband's gain depends on what cheap trials cost; rows give 1.6 tries per full training, trees 3.3 | Derivation (P6) from measured times | **Proven** for the measured costs |
-| 8 | All of this holds in real training, at equal time, on 8 large datasets | Real training | **TODO: running** |
+| 8 | In real training at equal time, the gate still adds nothing and no tuned method clearly wins | 8 large datasets, 280 runs | **Supported** (no significant differences) |
 | 9 | The gate does not win even with its own best step size | 52 unseen benchmark datasets | **Supported** |
 
 ---
@@ -174,8 +176,34 @@ on 48 of 50 XGBoost datasets, where cheap trials use fewer rows. Prediction 3: *
 
 ### 4.3 Real training at equal time (study D)
 
-8 OpenML datasets, 100,968 to 1,025,009 rows, XGBoost with fewer trees and continued training, 5 seeds, plus the official
-DEHB. **TODO: running, 22 of 240 runs done.** Results go to `results_study/summary.md` and `results_study/dehb.md`.
+8 OpenML datasets, 100,968 to 1,025,009 rows, XGBoost with fewer trees and continued training, 5 seeds each, 240 runs, plus
+the official DEHB (40 runs). Every method gets the same real time per run (2 or 5 minutes); a result that arrives after the
+limit is thrown away. Sources: `results_study/summary.md`, `results_study/dehb.md`, `results_study/raw.csv`.
+
+Mean test accuracy difference over the 8 datasets, in percentage points (95% bootstrap interval over datasets):
+
+| Comparison | Difference | 95% interval | Wins/losses | Holm p | Without poker hand |
+|---|---|---|---|---|---|
+| Gate (QEA) vs linear (PBIL), both + HB | −0.07 | −0.16 to 0.00 | 2/6 | 0.75 | −0.05 |
+| QEA + HB vs random + HB | +0.04 | −0.03 to +0.12 | 5/3 | 0.77 | +0.02 |
+| QEA + HB vs TPE | +0.39 | −0.09 to +1.29 | 4/4 | 0.77 | −0.05 |
+| QEA + HB vs official DEHB | +0.02 | −0.16 to +0.25 | 3/5 | 0.95 (uncorrected) | −0.07 |
+| PBIL + HB vs random + HB (exploratory) | +0.11 | +0.02 to +0.21 | | | +0.07 |
+
+Mean rank over 8 datasets (1 = best): PBIL + HB 3.0, model-guided PBIL + HB 3.25, TPE 3.38, DEHB 3.5, **QEA + HB 4.0**,
+random + HB 5.0, random search 5.88.
+
+What this shows:
+
+- **No main comparison is significant.** With 8 datasets this was the likely outcome, and section 6 of the paper said in
+  advance how to read it: no clear winner among the tuned methods.
+- **The gate again does not help.** QEA lost to PBIL on 6 of 8 datasets, and its interval is entirely at or below zero. In
+  real training the gate is, if anything, slightly worse, which matches 4.1 and 4.4.
+- **The differences are tiny except on one dataset.** Leaving out poker hand, the best and worst of the seven methods differ by at most 0.60 points
+  on any dataset (spoken digit, at chance level; 0.25 or less on the other six). Poker hand is the only dataset where tuning matters a lot, and there Hyperband with learning wins
+  (PBIL + HB 98.06%, TPE 94.39%).
+- **Learning plus Hyperband has the best ranks** (PBIL, model-guided PBIL), level with TPE and DEHB. Random search is last.
+- **Spoken digit is near chance for every method** (15% against 10%) and separates nothing, as the limitations predicted.
 
 ### 4.4 Each rule at its own best step size
 
@@ -195,7 +223,7 @@ are what matter.)
 
 ---
 
-## 5. Conclusion so far
+## 5. Final conclusion
 
 **Proven:** in this algorithm, quantum-inspired means "a probability per bit with a particular step rule" (P1 to P4).
 
@@ -205,7 +233,9 @@ The gains come from Hyperband, the grid and learning (4.1, 4.2, 4.4).
 **Shown with a formula and measurements:** Hyperband's gain depends on what a cheap trial costs, and fewer trees fix it for
 XGBoost (P6).
 
-**Not yet shown:** the same in real training at equal time (4.3).
+**In real training at equal time (4.3):** the gate still adds nothing (it lost to the linear rule on 6 of 8 datasets).
+No tuned method, including TPE and the official DEHB, is clearly better than the others on these datasets, where tuning
+changes accuracy by only a few tenths of a point except on poker hand. Random search is last.
 
 **Not claimed:** a new optimizer, a quantum speed-up, results on data far larger than 1 million rows, or results for
 entanglement-based quantum-inspired methods.
