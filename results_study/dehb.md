@@ -14,3 +14,51 @@
 - qea/hb vs DEHB: +0.02 points on average, better on 3 of 8, uncorrected p = 0.95
 - gpbil/hb vs DEHB: +0.00 points on average, better on 5 of 8, uncorrected p = 0.74
 - random/hb vs DEHB: -0.02 points on average, better on 2 of 8, uncorrected p = 0.25
+
+## All methods, all seeds
+
+| comparison | difference | 95% CI | win/loss | uncorrected p |
+|---|---|---|---|---|
+| qea/hb vs pbil/hb | -0.073 | [-0.160, +0.002] | 2/6 | 0.25 |
+| qea/hb vs random/hb | +0.040 | [-0.031, +0.115] | 5/3 | 0.38 |
+| qea/hb vs tpe/full | +0.392 | [-0.088, +1.288] | 4/4 | 0.74 |
+| qea/hb vs dehb/hb | +0.024 | [-0.168, +0.252] | 3/5 | 0.95 |
+| pbil/hb vs random/hb | +0.113 | [+0.023, +0.217] | 7/1 | 0.055 |
+
+Mean rank (1 = best): {'pbil/hb': 3.0, 'gpbil/hb': 3.25, 'tpe/full': 3.38, 'dehb/hb': 3.5, 'qea/hb': 4.0, 'random/hb': 5.0, 'random/full': 5.88}
+
+
+## Without poker hand
+
+| comparison | difference | 95% CI | win/loss | uncorrected p |
+|---|---|---|---|---|
+| qea/hb vs pbil/hb | -0.055 | [-0.149, +0.017] | 2/5 | 0.47 |
+| qea/hb vs random/hb | +0.017 | [-0.047, +0.087] | 4/3 | 0.69 |
+| qea/hb vs tpe/full | -0.048 | [-0.103, +0.010] | 3/4 | 0.3 |
+| qea/hb vs dehb/hb | -0.072 | [-0.212, +0.043] | 2/5 | 0.47 |
+| pbil/hb vs random/hb | +0.072 | [+0.003, +0.138] | 6/1 | 0.11 |
+
+Mean rank (1 = best): {'tpe/full': 2.86, 'gpbil/hb': 3.14, 'pbil/hb': 3.29, 'dehb/hb': 3.29, 'qea/hb': 4.29, 'random/hb': 5.29, 'random/full': 5.86}
+
+
+All 21 pairs of methods: smallest uncorrected p = 0.023 (gpbil/hb vs random/full), Holm-corrected 0.49
+
+
+Runs that finished no full training (their result is the best partly trained config): 8, by seed {1: 8}
+
+
+Runs that tried at most half the usual number of configs: 35 of 52 in the slow period, 0 of 188 outside it
+
+
+## Without the disturbed block (seed 1, and seed 2 of hls4ml_jets)
+
+| comparison | difference | 95% CI | win/loss | uncorrected p |
+|---|---|---|---|---|
+| qea/hb vs pbil/hb | -0.057 | [-0.131, +0.012] | 3/5 | 0.2 |
+| qea/hb vs random/hb | +0.210 | [+0.014, +0.520] | 6/2 | 0.11 |
+| qea/hb vs tpe/full | +0.297 | [-0.064, +0.909] | 5/3 | 0.74 |
+| qea/hb vs dehb/hb | +0.056 | [-0.088, +0.257] | 3/5 | 1 |
+| pbil/hb vs random/hb | +0.267 | [+0.029, +0.638] | 6/2 | 0.055 |
+
+Mean rank (1 = best): {'gpbil/hb': 2.75, 'dehb/hb': 3.38, 'pbil/hb': 3.38, 'qea/hb': 3.5, 'tpe/full': 3.88, 'random/hb': 5.25, 'random/full': 5.88}
+
