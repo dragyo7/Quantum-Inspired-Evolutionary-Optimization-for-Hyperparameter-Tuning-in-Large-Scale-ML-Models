@@ -12,7 +12,8 @@ D, CAP = 0.1 * math.pi, 0.98
 BLUE, ORANGE, AQUA, YELLOW, MAGENTA = '#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac'  # validated slots 1-5
 plt.rcParams.update({'font.size': 8, 'font.family': 'serif', 'axes.spines.top': False, 'axes.spines.right': False,
                      'axes.edgecolor': '#888888', 'xtick.color': '#555555', 'ytick.color': '#555555',
-                     'axes.grid': True, 'grid.color': '#e6e6e6', 'grid.linewidth': 0.6, 'legend.frameon': False})
+                     'axes.grid': True, 'grid.color': '#e6e6e6', 'grid.linewidth': 0.6, 'legend.frameon': False,
+                     'pdf.fonttype': 42})  # TrueType: IEEE rejects Type 3 fonts
 
 
 def rotate(p):

@@ -1,7 +1,7 @@
 # Quantum-Inspired Evolutionary Optimization for Hyperparameter Tuning in Large-Scale ML Models
 
 > **Scope.** The main study covers 153 benchmark entries (123 distinct datasets) through two published surrogate benchmarks (neural networks
-> and XGBoost), plus real training on Covertype (581,012 rows). The notebooks and `results/` are the earlier
+> and XGBoost), plus real training on Covertype (581,012 rows) and 8 OpenML datasets. The notebooks and `results/` are the earlier
 > single-dataset study on Breast Cancer (569 rows). See [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 
 ## 0. How to reproduce
@@ -33,17 +33,18 @@ The notebooks are single-seed demos. To try another dataset, change `DATASET` in
 | `mfhpo.py` | **Proposed method** (Q-bit search + Hyperband) and its baselines: 9 samplers x 2 budget schedules |
 | `run_benchmark.py` | Main study on 153 datasets, with statistics across datasets |
 | `posthoc_grid.py` | Check of how much of the win comes from QEA's search grid |
-| `paper/` | IEEE conference version (`main.tex`, `refs.bib`, figures from `figures.py`); compile on Overleaf or with pdflatex |
+| `paper/` | IEEE conference version (`main.tex`, `refs.bib`, figures from `figures.py`); compile with `tectonic main.tex`, pdflatex or Overleaf |
 | `FINDINGS.md` | **What is proven and how**: the maths, its predictions and the evidence, in detail and in simple terms |
 | `proofs.py` | Checks every formula in FINDINGS.md against the real code |
 | `PAPER.md` | **Paper draft**: claims, results, limitations |
 | `paper_tables.py` | Benchmark numbers used in the paper |
 | `posthoc_step.py` | Gives the rotation gate and the linear update each their best step size |
+| `posthoc_long.py` | Gate against linear update in long runs, up to 200 full trainings |
 | `check_overlap.py` | Main results again, on test datasets that never appear in the development half |
 | `posthoc_views.py` | Same comparison by training time, and on held-out accuracy |
 | `run_study.py` | Equal-time study with real XGBoost training on 8 large datasets (resumable) |
-| `run_all.bat` | **Runs everything still to do** (study, DEHB, step-size test) in its own window. Start it again after a crash: finished runs are skipped |
-| `run_dehb.py` | Official DEHB on the same datasets as `run_study.py`. Its packages live in `.dehb_pkgs` because DEHB needs a newer `dask` |
+| `run_all.bat` | **Runs the long experiments** (study, DEHB, step-size test) in its own window. Start it again after a crash: finished runs are skipped |
+| `run_dehb.py` | Official DEHB on the same datasets as `run_study.py`. Its packages live in `.dehb_pkgs` because DEHB needs a newer `dask` (used: `dehb==0.1.2`) |
 | `test_dehb.py` | Checks the DEHB runner on a toy problem |
 | `tune.py` | Tune a model on any classification dataset |
 | `benchmarks/` | Surrogate models from YAHPO Gym (Pfisterer et al., 2022), `lcbench` and `rbv2_xgboost`. Apache 2.0 licence, see `benchmarks/lcbench/LICENSE-2.0.txt` |
@@ -318,7 +319,7 @@ Normalised regret after 20 and 50 full trainings (0 = best known, 1 = median ran
 
 - At 20 trainings the studied method beats random search, random + Hyperband, TPE and the notebook's QIEO (Holm p <= 0.003).
   At 50 its lead over TPE is not significant (Holm p = 0.059).
-- Hyperband gives the largest gain, then the grid. Learning adds a gain by 50 trainings. The rotation gate adds nothing measurable.
+- Hyperband gives the largest gain, then the grid. Learning adds a gain by 50 trainings. The rotation gate adds nothing measurable, and is slightly worse in runs of 100 or more trainings.
 - The benchmark has 77 test entries, but 17 of them use a dataset that was also in the development half. They are left out of
   the table. The figure shows all 77.
 - **Caveat: the budget above is share of training, not time.** Counted in predicted time, the gain over random search holds
@@ -338,7 +339,9 @@ XGBoost, 100,968 to 1,025,009 rows, 2 or 5 minutes per run, 5 seeds. Mean test a
 | QEA + HB vs TPE | +0.39 | 4/4 | 0.77 |
 | QEA + HB vs official DEHB | +0.02 | 3/5 | 0.95 (uncorrected) |
 
-No difference is significant. The gate never helps; random search ranks last. Full reasoning: [FINDINGS.md](FINDINGS.md).
+No difference is significant. The gate shows no gain; random search ranks last. One block (seed 1 and part of seed 2) was disturbed and should be rerun
+(8 of 280 runs trained nothing fully; see `results_study/dehb.md` for the numbers without it).
+On the benchmark, in long runs (100 and 200 trainings), the gate is slightly but significantly worse (`results_benchmark/posthoc_long.md`). Full reasoning: [FINDINGS.md](FINDINGS.md).
 
 ### Real training: Covertype (581,012 rows, XGBoost)
 
@@ -518,11 +521,11 @@ Tips:
 
 ## 11. Limitations of the Current Project
 
-- The main study uses surrogate benchmarks. Real large-scale training is only partly tested (Covertype).
+- The main study uses surrogate benchmarks. Real training covers one model family (XGBoost) on Covertype and 8 OpenML datasets.
 - The Breast Cancer study is one small dataset with a ceiling near 0.98. It cannot separate optimizers reliably.
 - The notebook's QIEO is not quantum-inspired in the technical sense (see §1).
 - `qea` omits the migration step of Han & Kim (2002).
-- Baselines still missing: CMA-ES, GA, official DEHB and BOHB.
+- Baselines still missing: CMA-ES, GA, and BOHB.
 - In the Breast Cancer study, seeds re-split one dataset, so significance there says nothing about other datasets.
 - In the original notebook's saved output, the Gradient Boosting QIEO time (39,725 s) includes
   hours when the laptop was asleep. Ignore that runtime and the averages based on it.
@@ -535,7 +538,7 @@ Tips:
 - Tune more complex models, including deep neural networks and their hyperparameters.
 - Add GPU acceleration for training and batch evaluations.
 - Increase population size and number of generations; enable distributed evaluations.
-- Compare with the official DEHB and BOHB packages.
+- Compare with the official BOHB package.
 - Implement parallel, asynchronous evaluation and checkpointing for long runs.
 
 ---

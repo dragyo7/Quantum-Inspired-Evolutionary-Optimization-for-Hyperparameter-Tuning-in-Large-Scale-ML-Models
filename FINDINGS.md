@@ -23,13 +23,14 @@ moves accuracy by a few tenths of a point.
 |---|---|---|---|
 | 1 | The Q-bits in this algorithm are only a list of probabilities | Mathematical proof (P1) | **Proven** |
 | 2 | The rotation gate is a step-size rule, with this exact formula | Proof (P2), matches code (P3) | **Proven** |
-| 3 | The gate and the linear rule differ only near 0 and 1, and only for a few steps | Proof (P4) | **Proven** |
-| 4 | So the gate should make little difference in tuning | Prediction from 3 | Tested in 5 |
+| 3 | The gate commits much earlier: 6.9 measurements from 0.5 to 0.95, against 18.6 for the linear rule | Derivation (P4), checked by simulation | **Proven** |
+| 4 | So the gate should make little difference in tuning | Original prediction, from step counts alone | Holds in short runs, **fails in long runs** (4.5) |
 | 5 | It makes no useful difference: at most 0.003 regret, against 0.074 for Hyperband | 52 unseen benchmark datasets | **Supported** |
 | 6 | Hyperband, the grid and learning give the gains, in that order | Same benchmark | **Supported** (grid and learning: post-hoc) |
 | 7 | Hyperband's gain depends on what cheap trials cost; rows give 1.6 tries per full training, trees 3.3 | Derivation (P6) from measured times | **Proven** for the measured costs |
 | 8 | In real training at equal time, the gate still adds nothing and no tuned method clearly wins | 8 large datasets, 280 runs | **Supported** (no significant differences) |
 | 9 | The gate does not win even with its own best step size | 52 unseen benchmark datasets | **Supported** |
+| 10 | In runs of 100 to 200 trainings the gate is slightly worse | 52 unseen benchmark datasets (4.5) | **Supported** (post-hoc) |
 
 ---
 
@@ -101,8 +102,13 @@ Linear rule (PBIL): p′ = p + s(1 − p) with s = sin 2d. We use d = 0.1π.
 Each bit gets only a handful of updates in a short tuning run. So the gate should change results only slightly. The
 direction cannot be predicted from the formula alone.
 
-**Simple terms:** the gate is like a driver who brakes late and steers back slowly. On a short trip that barely changes
-where you end up.
+**Correction (2026-12-23).** That prediction counted updates. A bit is updated only when it is measured different from the
+best, with probability 1 − p, so the expected number of measurements is the sum of 1/(1 − p) over the updates needed. From 0.5 to
+at least 0.95 the gate needs 6.9 and the linear rule 18.6 (`proofs.py`, P4b). The gate makes up its mind much earlier and then
+explores less. In short runs this costs nothing we can measure; in long runs it does (4.5).
+
+**Simple terms:** the gate decides after two good dates; the linear rule keeps looking. On a short trip that barely matters. On a
+long one, looking a bit longer wins.
 
 ### P5. Why the grid helps
 
@@ -140,7 +146,7 @@ set-up cost, so many more of them fit in the same time.
 
 ## 3. What the mathematics predicts
 
-1. Replacing the gate by the linear rule should change little (P4).
+1. Replacing the gate by the linear rule should change little (P4, as first written; see the correction there).
 2. Hyperband should give the largest gain, because it multiplies the number of configurations tried (P6).
 3. Hyperband with fewer rows should lose much of its advantage when time is counted (P6: 1.6 instead of 3.1).
 4. Learning (the probabilities) needs several updates per bit before it helps, so it should help more at 50 trainings
@@ -184,11 +190,11 @@ Mean test accuracy difference over the 8 datasets, in percentage points (95% boo
 
 | Comparison | Difference | 95% interval | Wins/losses | Holm p | Without poker hand |
 |---|---|---|---|---|---|
-| Gate (QEA) vs linear (PBIL), both + HB | −0.07 | −0.16 to 0.00 | 2/6 | 0.75 | −0.05 |
+| Gate (QEA) vs linear (PBIL), both + HB | −0.07 | −0.16 to +0.00 | 2/6 | 0.75 | −0.05 |
 | QEA + HB vs random + HB | +0.04 | −0.03 to +0.12 | 5/3 | 0.77 | +0.02 |
 | QEA + HB vs TPE | +0.39 | −0.09 to +1.29 | 4/4 | 0.77 | −0.05 |
-| QEA + HB vs official DEHB | +0.02 | −0.16 to +0.25 | 3/5 | 0.95 (uncorrected) | −0.07 |
-| PBIL + HB vs random + HB (exploratory) | +0.11 | +0.02 to +0.21 | | | +0.07 |
+| QEA + HB vs official DEHB | +0.02 | −0.17 to +0.25 | 3/5 | 0.95 (uncorrected) | −0.07 |
+| PBIL + HB vs random + HB (exploratory) | +0.11 | +0.02 to +0.22 | | | +0.07 |
 
 Mean rank over 8 datasets (1 = best): PBIL + HB 3.0, model-guided PBIL + HB 3.25, TPE 3.38, DEHB 3.5, **QEA + HB 4.0**,
 random + HB 5.0, random search 5.88.
@@ -197,13 +203,18 @@ What this shows:
 
 - **No main comparison is significant.** With 8 datasets this was the likely outcome, and section 6 of the paper said in
   advance how to read it: no clear winner among the tuned methods.
-- **The gate again does not help.** QEA lost to PBIL on 6 of 8 datasets, and its interval is entirely at or below zero. In
+- **The gate again does not help.** QEA lost to PBIL on 6 of 8 datasets, and its interval ends at +0.002. In
   real training the gate is, if anything, slightly worse, which matches 4.1 and 4.4.
 - **The differences are tiny except on one dataset.** Leaving out poker hand, the best and worst of the seven methods differ by at most 0.60 points
   on any dataset (spoken digit, at chance level; 0.25 or less on the other six). Poker hand is the only dataset where tuning matters a lot, and there Hyperband with learning wins
   (PBIL + HB 98.06%, TPE 94.39%).
 - **Learning plus Hyperband has the best ranks** (PBIL, model-guided PBIL), level with TPE and DEHB. Random search is last.
 - **Spoken digit is near chance for every method** (15% against 10%) and separates nothing, as the limitations predicted.
+- **One block of runs was disturbed.** In 8 of the 280 runs, all with seed 1, nothing was fully trained within the limit, so their result is a partly trained
+  configuration. The run log shows a slow period from 11:09 to about 15:30 on 2026-12-20, covering seed 1 and the start of seed 2 on
+  hls4ml_jets; 35 of the 52 runs in it tried at most half the usual number of configurations, against 0 of the other 188. We suspect other load on the laptop but cannot confirm it. Without that block (post hoc): QEA + HB minus PBIL + HB −0.06 (−0.13 to +0.01, 3/5), minus random + HB +0.21
+  (+0.01 to +0.52, 6/2, uncorrected p = 0.11), minus TPE +0.30 (−0.06 to +0.91), minus DEHB +0.06 (−0.09 to +0.26). The gate result
+  does not depend on that block; the size of the gain from learning does. The block should be rerun on an idle machine.
 
 ### 4.4 Each rule at its own best step size
 
@@ -216,10 +227,19 @@ Each rule chose its step from 0.025π, 0.05π, 0.1π and 0.2π on the dev datase
 | 50 trainings | +0.007 | −0.001 to +0.016 | 19/3/30 | Yes |
 
 Positive means the gate is worse. Prediction 1: **confirmed again**, now with each rule at its own best step.
-Across all four steps the linear rule is never worse than the gate by more than 0.003, and the single best setting on the
-test datasets is the linear rule at 0.05π. That was not the dev choice, so we report it only as an observation.
+Up to 0.1π the linear rule is never worse than the gate by more than 0.003. At 0.2π it is worse, by 0.007 at 20 and 0.010
+at 50, but both rules do worse there than at 0.1π. The single best setting on the test datasets is the linear rule at 0.05π. That was not the dev choice, so we report it only as an observation.
 (Mean regret here is scaled within this experiment's methods, so its level differs slightly from 4.1; the differences
 are what matter.)
+
+### 4.5 Long runs (post-hoc)
+
+Both rules continued to 200 trainings, criterion fixed before running (`posthoc_long.py`, `results_benchmark/posthoc_long.md`).
+The gate is worse by 0.011 at 100 (95% CI +0.002 to +0.020, 17/4/31) and by 0.012 at 200 (+0.002 to +0.022, 16/4/32), Holm
+p = 0.019 for both over the four budgets. After 20 trainings 61% of the gate's bits are within 0.05 of 0 or 1, against 17% for the
+linear rule. This fits early commitment as the cause but does not prove it. The step 0.1π was chosen at 20 and 50 trainings, not at 200.
+
+**This corrects prediction 1:** the gate is harmless in short runs, not in long ones.
 
 ---
 
@@ -227,7 +247,8 @@ are what matter.)
 
 **Proven:** in this algorithm, quantum-inspired means "a probability per bit with a particular step rule" (P1 to P4).
 
-**Supported by data:** in tuning, that step rule adds nothing measurable, even when each rule gets its best step size.
+**Supported by data:** in tuning, that step rule brings no measurable gain, even when each rule gets its best step size, and it is slightly
+worse in long runs (4.5).
 The gains come from Hyperband, the grid and learning (4.1, 4.2, 4.4).
 
 **Shown with a formula and measurements:** Hyperband's gain depends on what a cheap trial costs, and fewer trees fix it for
