@@ -1,5 +1,8 @@
 # Quantum-Inspired Evolutionary Optimization for Hyperparameter Tuning in Large-Scale ML Models
 
+[![CI](https://github.com/dragyo7/Quantum-Inspired-Evolutionary-Optimization-for-Hyperparameter-Tuning-in-Large-Scale-ML-Models/actions/workflows/ci.yml/badge.svg)](https://github.com/dragyo7/Quantum-Inspired-Evolutionary-Optimization-for-Hyperparameter-Tuning-in-Large-Scale-ML-Models/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg)](LICENSE)
+
 > **Scope.** The main study covers 153 benchmark entries (123 distinct datasets) through two published surrogate benchmarks (neural networks
 > and XGBoost), plus real training on Covertype (581,012 rows). The notebooks and `results/` are the earlier
 > single-dataset study on Breast Cancer (569 rows). See [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
@@ -600,3 +603,14 @@ that produce higher heights while keeping some explorers roaming to find unseen 
 - Where to go next
 
   - [RESEARCH_PLAN.md](RESEARCH_PLAN.md): decisions, what can be claimed, related work and next steps.
+
+---
+
+## License and citation
+
+The code is under the [MIT licence](LICENSE). Two things are not covered by it:
+
+- The surrogate models in `benchmarks/` come from YAHPO Gym and are Apache 2.0 ([licence](benchmarks/lcbench/LICENSE-2.0.txt)).
+- The paper text and figures (`PAPER.md`, `paper/`) are all rights reserved until publication.
+
+To cite this work, use the "Cite this repository" button on GitHub or [CITATION.cff](CITATION.cff).

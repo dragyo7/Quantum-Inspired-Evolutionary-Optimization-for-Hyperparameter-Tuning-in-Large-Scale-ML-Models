@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "Quantum-Inspired Evolutionary Optimization for Hyperparameter Tuning in Large-Scale ML Models"
+type: software
+authors:
+  - given-names: Abhyudaya
+    family-names: Aware
+    affiliation: "SVPCET, Nagpur"
+repository-code: "https://github.com/dragyo7/Quantum-Inspired-Evolutionary-Optimization-for-Hyperparameter-Tuning-in-Large-Scale-ML-Models"
+license: MIT
+keywords:
+  - hyperparameter-optimization
+  - quantum-inspired
+  - evolutionary-algorithms
+  - hyperband
+  - automl
