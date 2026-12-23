@@ -83,6 +83,18 @@ def test_tune_handles_text_missing_values_and_bools(tmp_path):
     assert tune.tune(X, y, 'svm', 'qieo2', 'hb', 4, 0)['test_acc'] > 0.85
 
 
+def test_tune_treats_infinity_as_missing_and_rejects_one_class(tmp_path):
+    import pandas as pd
+    import tune
+    df = pd.DataFrame({'a': [np.inf, -np.inf] + [1.0] * 18, 'label': ['x', 'y'] * 10})
+    df.to_csv(tmp_path / 'inf.csv', index=False)
+    X, _ = tune.load_data(str(tmp_path / 'inf.csv'), 'label')
+    assert X.a.isna().sum() == 2 and np.isfinite(X.a.dropna()).all()
+    df.assign(label='x').to_csv(tmp_path / 'one.csv', index=False)
+    with pytest.raises(SystemExit, match='one class'):
+        tune.load_data(str(tmp_path / 'one.csv'), 'label')
+
+
 def test_tune_by_time_continues_xgboost_training(monkeypatch):
     import pandas as pd
     import hpo

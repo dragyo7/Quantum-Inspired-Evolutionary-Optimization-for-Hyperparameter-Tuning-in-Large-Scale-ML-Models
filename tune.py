@@ -41,8 +41,10 @@ def load_data(data: str, target: str | None):
     df = pd.read_parquet(data) if data.endswith('.parquet') else pd.read_csv(data)
     if target not in df:
         raise SystemExit(f'--target must be one of the columns: {list(df.columns)}')
-    df = df.dropna(subset=[target])
+    df = df.replace([np.inf, -np.inf], np.nan).dropna(subset=[target])
     y = df.pop(target)
+    if y.nunique() < 2:
+        raise SystemExit(f'{target} has only one class; there is nothing to learn')
     if y.nunique() > 100:
         raise SystemExit(f'{target} has {y.nunique()} distinct values; only classification is supported')
     if y.value_counts().min() < 5:
