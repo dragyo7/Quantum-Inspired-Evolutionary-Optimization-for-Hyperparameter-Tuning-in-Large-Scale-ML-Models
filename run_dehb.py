@@ -70,15 +70,13 @@ def report():
     none = d[d.n_full == 0]
     out.append(f'\nRuns that finished no full training (their result is the best partly trained config): {len(none)}, '
                f'by seed {none.seed.value_counts().to_dict()}\n')
-    # run.log: from 11:09 to about 15:30 on 2026-12-20 the machine was slow
-    slow = (d.seed == 1) | ((d.seed == 2) & (d.data == 'hls4ml_jets'))
-    s = d[slow & ~((d.seed == 2) & d.method.isin(['random/full', 'tpe/full'])) & (d.method != 'dehb/hb')]  # runs inside that period
-    r = d[d.method != 'dehb/hb']
-    usual = r.drop(s.index).groupby(['data', 'method']).n_configs.median()
-    few = r.n_configs.to_numpy() <= 0.5 * usual.loc[list(zip(r.data, r.method))].to_numpy()
-    out.append(f'\nRuns that tried at most half the usual number of configs: {few[r.index.isin(s.index)].sum()} of {len(s)} in the slow '
-               f'period, {few[~r.index.isin(s.index)].sum()} of {len(r) - len(s)} outside it\n')
-    out += ['\n## Without the disturbed block (seed 1, and seed 2 of hls4ml_jets)\n', *compare(d[~slow])]
+    # on 2026-12-20, 11:09 to about 15:30, the machine was slow; those runs were redone on 2026-12-23 (old rows: raw_disturbed.csv)
+    old = pd.read_csv(f'{study.OUT}/raw_disturbed.csv')
+    redone = d.set_index(['data', 'method', 'seed']).index.isin(old.set_index(['data', 'method', 'seed']).index)
+    usual = d[~redone].groupby(['data', 'method']).n_configs.median()
+    few = [(x.n_configs.to_numpy() <= 0.5 * usual.loc[list(zip(x.data, x.method))].to_numpy()).sum() for x in (old, d[redone])]
+    out.append(f'\nRedone runs: {len(old)}. Runs that tried at most half the usual number of configs: {few[0]} before, {few[1]} after\n')
+    out += ['\n## With the original, disturbed runs\n', *compare(pd.concat([d[~redone], old]))]
     open(f'{study.OUT}/dehb.md', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
     print('\n'.join(out))
 
