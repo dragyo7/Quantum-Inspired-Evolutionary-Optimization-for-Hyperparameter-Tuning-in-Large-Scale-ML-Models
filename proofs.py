@@ -105,6 +105,28 @@ def p4_where_they_differ():
               f'linear {[round(v, 3) for v in rows[1]]} ({steps_lin} steps)')
 
 
+def p4_measurements():
+    """P4, continued. A bit moves only when it is measured different from the best, which happens with probability 1 - p.
+    So the expected number of measurements before p reaches a level is the sum of 1 / (1 - p) over the updates needed."""
+    out = {}
+    for name, rule in (('gate', rotate), ('linear', linear)):
+        p, exact = 0.5, 0.0
+        while p < 0.95:
+            exact += 1 / (1 - p)
+            p = min(rule(p), CAP)
+        runs = []
+        for _ in range(20000):
+            q, n = 0.5, 0
+            while q < 0.95:
+                n += 1
+                if RNG.random() > q:
+                    q = min(rule(q), CAP)
+            runs.append(n)
+        assert abs(np.mean(runs) - exact) < 0.05 * exact
+        out[name] = exact
+    print(f'P4b expected measurements from p = 0.5 to 0.95 or more: gate {out["gate"]:.1f}, linear {out["linear"]:.1f}')
+
+
 def p5_grid():
     """P5. Six Q-bits per parameter give 64 evenly spaced levels including both ends of the range. Random search on the
     continuous range never hits an end exactly; the grid hits one end of a given parameter with probability 2/64."""
@@ -161,6 +183,7 @@ if __name__ == '__main__':
     p2_exact_update()
     p3_matches_code()
     p4_where_they_differ()
+    p4_measurements()
     p5_grid()
     p6_hyperband_cost()
     print('All checks passed.')
