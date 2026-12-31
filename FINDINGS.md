@@ -190,31 +190,31 @@ Mean test accuracy difference over the 8 datasets, in percentage points (95% boo
 
 | Comparison | Difference | 95% interval | Wins/losses | Holm p | Without poker hand |
 |---|---|---|---|---|---|
-| Gate (QEA) vs linear (PBIL), both + HB | −0.07 | −0.16 to +0.00 | 2/6 | 0.75 | −0.05 |
-| QEA + HB vs random + HB | +0.04 | −0.03 to +0.12 | 5/3 | 0.77 | +0.02 |
-| QEA + HB vs TPE | +0.39 | −0.09 to +1.29 | 4/4 | 0.77 | −0.05 |
-| QEA + HB vs official DEHB | +0.02 | −0.17 to +0.25 | 3/5 | 0.95 (uncorrected) | −0.07 |
-| PBIL + HB vs random + HB (exploratory) | +0.11 | +0.02 to +0.22 | | | +0.07 |
+| Gate (QEA) vs linear (PBIL), both + HB | −0.01 | −0.07 to +0.04 | 3/5 | 1.0 | −0.00 |
+| QEA + HB vs random + HB | +0.17 | +0.02 to +0.39 | 6/2 | 0.12 | +0.07 |
+| QEA + HB vs TPE | +0.20 | −0.06 to +0.63 | 5/3 | 1.0 | −0.01 |
+| QEA + HB vs official DEHB | +0.17 | −0.05 to +0.52 | 3/5 | 0.84 (uncorrected) | −0.00 |
+| PBIL + HB vs random + HB (exploratory) | +0.19 | +0.01 to +0.43 | 6/2 | | +0.07 |
 
-Mean rank over 8 datasets (1 = best): PBIL + HB 3.0, model-guided PBIL + HB 3.25, TPE 3.38, DEHB 3.5, **QEA + HB 4.0**,
-random + HB 5.0, random search 5.88.
+Mean rank over 8 datasets (1 = best): model-guided PBIL + HB 2.62, PBIL + HB 3.38, **QEA + HB 3.62**, TPE 3.62, DEHB 3.88,
+random + HB 5.12, random search 5.75.
 
 What this shows:
 
-- **No main comparison is significant.** With 8 datasets this was the likely outcome, and section 6 of the paper said in
-  advance how to read it: no clear winner among the tuned methods.
-- **The gate again does not help.** QEA lost to PBIL on 6 of 8 datasets, and its interval ends at +0.002. In
-  real training the gate is, if anything, slightly worse, which matches 4.1 and 4.4.
-- **The differences are tiny except on one dataset.** Leaving out poker hand, the best and worst of the seven methods differ by at most 0.60 points
-  on any dataset (spoken digit, at chance level; 0.25 or less on the other six). Poker hand is the only dataset where tuning matters a lot, and there Hyperband with learning wins
-  (PBIL + HB 98.06%, TPE 94.39%).
-- **Learning plus Hyperband has the best ranks** (PBIL, model-guided PBIL), level with TPE and DEHB. Random search is last.
+- **No main comparison is significant after correction.** With 8 datasets this was the likely outcome, and section 6 of the paper said
+  early how to read it: no clear winner among the tuned methods.
+- **The gate again does not help.** It is level with the linear rule and wins on 3 of 8 datasets.
+- **Learning looks useful but is not proven here.** QEA + HB beats random + HB on 6 of 8 datasets and the interval is above zero, but
+  p is 0.039 before correction and 0.12 after it.
+- **The differences are tiny except on one dataset.** Leaving out poker hand, the best and worst of the seven methods differ by at most
+  0.53 points on any dataset (spoken digit, near chance; about 0.25 or less on the other six). On poker hand PBIL + HB reaches 98.63%
+  and random search 96.30%.
 - **Spoken digit is near chance for every method** (15% against 10%) and separates nothing, as the limitations predicted.
-- **One block of runs was disturbed.** In 8 of the 280 runs, all with seed 1, nothing was fully trained within the limit, so their result is a partly trained
-  configuration. The run log shows a slow period from 11:09 to about 15:30 on 2026-12-20, covering seed 1 and the start of seed 2 on
-  hls4ml_jets; 35 of the 52 runs in it tried at most half the usual number of configurations, against 0 of the other 188. We suspect other load on the laptop but cannot confirm it. Without that block (post hoc): QEA + HB minus PBIL + HB −0.06 (−0.13 to +0.01, 3/5), minus random + HB +0.21
-  (+0.01 to +0.52, 6/2, uncorrected p = 0.11), minus TPE +0.30 (−0.06 to +0.91), minus DEHB +0.06 (−0.09 to +0.26). The gate result
-  does not depend on that block; the size of the gain from learning does. The block should be rerun on an idle machine.
+- **One block of runs was redone.** The machine was slow from 11:09 to about 15:30 on 2026-12-20: 35 of the 52 runs in that period tried at most half the usual number of
+  configurations, against 0 of the other 188, and 8 finished no full training. We suspect other load but cannot confirm it. After seeing
+  the results we redid the whole block for all six methods (seed 1, and seed 2 on hls4ml_jets, 54 runs) on an idle machine on 2026-12-23.
+  All redone runs count, including one TPE run that was slow again. Original differences: vs PBIL + HB −0.07, vs random + HB +0.04, vs
+  TPE +0.39, vs DEHB +0.02. No conclusion on significance changes. Old rows: `results_study/raw_disturbed.csv`.
 
 ### 4.4 Each rule at its own best step size
 
@@ -254,7 +254,7 @@ The gains come from Hyperband, the grid and learning (4.1, 4.2, 4.4).
 **Shown with a formula and measurements:** Hyperband's gain depends on what a cheap trial costs, and fewer trees fix it for
 XGBoost (P6).
 
-**In real training at equal time (4.3):** the gate still adds nothing (it lost to the linear rule on 6 of 8 datasets).
+**In real training at equal time (4.3):** the gate still adds nothing (level with the linear rule, 3 of 8 datasets won).
 No tuned method, including TPE and the official DEHB, is clearly better than the others on these datasets, where tuning
 changes accuracy by only a few tenths of a point except on poker hand. Random search is last.
 

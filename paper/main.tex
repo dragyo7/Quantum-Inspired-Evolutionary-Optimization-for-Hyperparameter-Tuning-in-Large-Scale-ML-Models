@@ -5,7 +5,6 @@
 %  - authors and affiliations; check whether the venue is double-blind
 %  - read in full: Platel et al. [platel2009] and the 2026 critical analysis [gilea2026]; both are cited from abstracts only
 %  - check Hyperband and DEHB statements against the PDFs; check the hand-entered reference baluja1994
-%  - study D, disturbed block (seed 1, and seed 2 of hls4ml_jets): rerun on an idle machine, then update Table IV and the text around it
 %  - check the venue's page limit (this draft targets 6 pages)
 \documentclass[conference]{IEEEtran}
 \usepackage[utf8]{inputenc}
@@ -259,44 +258,43 @@ al.~\cite{li2016hyperband}, the saving is sublinear; this holds at our data size
 \subsection{Equal-time study with real training (study D)}
 
 \begin{table}[t]
-\caption{Equal-time study: test accuracy difference of QEA+HB, in points, mean over 8 datasets, all 5 seeds; last column without the disturbed block}
+\caption{Equal-time study: test accuracy difference of QEA+HB, in points, mean over 8 datasets, all 5 seeds; last column with the original slow runs}
 \label{tab:study}
 \centering
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-vs & Diff. & 95\% CI & W/L & $p$ & Undist. \\
+vs & Diff. & 95\% CI & W/L & $p$ & Orig. \\
 \midrule
-PBIL + HB & $-0.07$ & $[-0.16, +0.00]$ & 2/6 & 0.75$^a$ & $-0.06$ \\
-Random + HB & $+0.04$ & $[-0.03, +0.12]$ & 5/3 & 0.77$^a$ & $+0.21$ \\
-TPE & $+0.39$ & $[-0.09, +1.29]$ & 4/4 & 0.77$^a$ & $+0.30$ \\
-DEHB (official) & $+0.02$ & $[-0.17, +0.25]$ & 3/5 & 0.95 & $+0.06$ \\
+PBIL + HB & $-0.01$ & $[-0.07, +0.04]$ & 3/5 & 1.0$^a$ & $-0.07$ \\
+Random + HB & $+0.17$ & $[+0.02, +0.39]$ & 6/2 & 0.12$^a$ & $+0.04$ \\
+TPE & $+0.20$ & $[-0.06, +0.63]$ & 5/3 & 1.0$^a$ & $+0.39$ \\
+DEHB (official) & $+0.17$ & $[-0.05, +0.52]$ & 3/5 & 0.84 & $+0.02$ \\
 \bottomrule
 \multicolumn{6}{@{}l}{\footnotesize $^a$ Holm-corrected over the three planned comparisons.}
 \end{tabular}
 \end{table}
 
 Study D uses 8 OpenML datasets with 100{,}968 to 1{,}025{,}009 rows, XGBoost with fewer trees and continued training,
-5 seeds, 240 runs, plus 40 runs of the official DEHB. No planned comparison is significant (Table~\ref{tab:study}), and neither is any of the 21
-pairs of methods after Holm correction (smallest uncorrected $p=0.023$, model-guided PBIL+HB against random search). The gate
-loses to the linear rule on 6 of 8 datasets; the interval ends at $+0.002$. Mean ranks (1 is best) are PBIL+HB 3.0, model-guided
-PBIL+HB 3.25, TPE 3.38, DEHB 3.5, QEA+HB 4.0, random+HB 5.0 and random search 5.88. Except on poker hand, where PBIL+HB reaches
-98.06\% and TPE 94.39\%, the best and worst of the seven methods differ by at most 0.60 points on a dataset, so these datasets
-leave little room for any tuner. By the outcomes written down early, this means no evidence that learning helps beyond Hyperband
-at this scale, agreement with the theory on the gate, and no clear winner against TPE or DEHB.
+5 seeds, 240 runs, plus 40 runs of the official DEHB. No planned comparison is significant after correction (Table~\ref{tab:study}), and neither is any of the
+21 pairs of methods (smallest uncorrected $p=0.008$, Holm $p=0.16$, model-guided PBIL+HB against random search). The gate and the
+linear rule are level: the gate wins on 3 of 8 datasets with a mean difference of $-0.01$ points. QEA+HB is ahead of random+HB by
+$0.17$ points on average and wins on 6 of 8 datasets, with an interval above zero but a Holm $p$ of 0.12 (0.039 uncorrected). Mean ranks (1 is best) are
+model-guided PBIL+HB 2.62, PBIL+HB 3.38, QEA+HB 3.62, TPE 3.62, DEHB 3.88, random+HB 5.12 and random search 5.75. Except on poker
+hand, where PBIL+HB reaches 98.63\% and random search 96.30\%, the best and worst of the seven methods differ by at most 0.53
+points on a dataset, so these datasets leave little room for any tuner. By the outcomes written down early, this means no
+significant evidence that learning helps beyond Hyperband at this scale, no gain from the gate, and no clear winner against TPE or DEHB.
 
-\textit{Disturbed block.} In 8 of the 280 runs, all with seed 1, no configuration was fully trained within the limit, so their
-result is a partly trained configuration. The run log shows why: for about four hours, which cover seed 1 and the start of seed 2 on
-hls4ml jets, the machine was slow: 35 of these 52 runs tried at most half the median number of configurations of the same method and
-dataset elsewhere, against none of the other 188. We suspect other load on the machine but
-cannot confirm it. Leaving out this block for every method (post hoc), QEA+HB minus
-PBIL+HB is $-0.06$ ($[-0.13, +0.01]$), and QEA+HB gains $+0.21$ on random+HB ($[+0.01, +0.52]$, 6/2, uncorrected $p=0.11$).
-The result for the gate does not depend on this block. The size of the gain from learning does, so study D does not settle it.
+\textit{Redone runs.} The machine was slow for about four hours of the original study: 35 of the 52 runs in that period tried at most
+half the median number of configurations of the same method and dataset elsewhere, against none of the other 188, and 8 finished
+no full training. We suspect other load but cannot confirm it. After seeing the results we redid the whole block for all six of our
+methods (seed 1, and seed 2 on hls4ml jets, 54 runs) on an idle machine. All redone runs count, including one TPE run that was slow
+again. The last column of Table~\ref{tab:study} gives the original differences; no conclusion on significance changes.
 
 \section{Limitations}
 
 Study A uses predicted accuracies; study D uses one model family on one laptop GPU, with 8 datasets, and its times come from a
-shared machine, which disturbed one block of runs. The grid, time, step-size and long-run analyses are post hoc,
+shared machine, which slowed one block of runs that we had to redo. The grid, time, step-size and long-run analyses are post hoc,
 and the step size was chosen at 20 and 50 trainings, not at 200. ``Large-scale'' here means $10^5$ to $10^6$ rows.
 One dataset (spoken Arabic digit) is classified frame by frame and stays near chance for all methods. Continued training favours
 methods that promote a configuration unchanged; DEHB mostly creates new ones, so study D compares whole methods, not samplers.

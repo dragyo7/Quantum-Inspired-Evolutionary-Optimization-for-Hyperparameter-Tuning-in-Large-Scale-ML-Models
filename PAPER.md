@@ -11,8 +11,8 @@ regret than random search, random search with Hyperband and TPE after 20 full tr
 the grid. The learned probabilities add a gain by 50 trainings. The rotation gate brings no measurable gain, and in runs of 100 to 200 trainings it is slightly but significantly worse than a linear update. We show why it is not special:
 without entanglement it is only a step-size rule on independent bit probabilities. The gains depend on how cost is counted: in
 predicted training time they reverse for XGBoost on our small benchmark datasets when cheap trials use less data. Using fewer trees, and continuing them,
-cuts the cheapest trial from 30% to 6% of a full training. In real training at equal time on 8 large datasets (280 runs), the gate again does not help (it loses to the
-linear rule on 6 of 8), and no tuned method, including TPE and the official DEHB, is significantly better than another after correction for multiple comparisons.
+cuts the cheapest trial from 30% to 6% of a full training. In real training at equal time on 8 large datasets (280 runs), the gate again does not help (it beats the
+linear rule on 3 of 8), and no tuned method, including TPE and the official DEHB, is significantly better than another after correction for multiple comparisons.
 
 ## 1. Contributions
 
@@ -168,23 +168,23 @@ limit do not count. Differences are in accuracy points, mean over datasets, with
 
 | Main comparison (Holm over the three) | Difference | 95% CI | Wins/losses | Holm p |
 |---|---|---|---|---|
-| QEA + HB vs PBIL + HB | −0.07 | [−0.16, +0.00] | 2/6 | 0.75 |
-| QEA + HB vs random + HB | +0.04 | [−0.03, +0.12] | 5/3 | 0.77 |
-| QEA + HB vs TPE | +0.39 | [−0.09, +1.29] | 4/4 | 0.77 |
-| QEA + HB vs DEHB (separate, uncorrected) | +0.02 | [−0.17, +0.25] | 3/5 | 0.95 |
+| QEA + HB vs PBIL + HB | −0.01 | [−0.07, +0.04] | 3/5 | 1.0 |
+| QEA + HB vs random + HB | +0.17 | [+0.02, +0.39] | 6/2 | 0.12 |
+| QEA + HB vs TPE | +0.20 | [−0.06, +0.63] | 5/3 | 1.0 |
+| QEA + HB vs DEHB (separate, uncorrected) | +0.17 | [−0.05, +0.52] | 3/5 | 0.84 |
 
-Mean ranks: PBIL + HB 3.0, model-guided PBIL + HB 3.25, TPE 3.38, DEHB 3.5, QEA + HB 4.0, random + HB 5.0, random 5.88.
-By section 6 these read: no evidence that learning helps beyond Hyperband at this scale, agreement with section 3 on the
-gate (it wins on 2 of 8 datasets and its interval ends at +0.002), and no clear winner against TPE or DEHB. Except on poker
-hand (where PBIL + HB reached 98.06% and TPE 94.39%), the best and worst of the seven methods differ by at most 0.60 points on any dataset, so
-these datasets leave little room for any tuner. Per-dataset tables: `results_study/summary.md`, `results_study/dehb.md`.
-Over all 21 pairs of methods none is significant after Holm (smallest uncorrected p = 0.023, model-guided PBIL + HB vs random search).
+Mean ranks: model-guided PBIL + HB 2.62, PBIL + HB 3.38, QEA + HB 3.62, TPE 3.62, DEHB 3.88, random + HB 5.12, random 5.75.
+By section 6 these read: no significant evidence that learning helps beyond Hyperband at this scale (uncorrected p = 0.039, interval above
+zero, Holm p = 0.12), no gain from the gate (it wins on 3 of 8), and no clear winner against TPE or DEHB. Except on poker hand (PBIL + HB
+98.63%, random search 96.30%), the best and worst of the seven methods differ by at most 0.53 points on any dataset, so these datasets
+leave little room for any tuner. Per-dataset tables: `results_study/summary.md`, `results_study/dehb.md`.
+Over all 21 pairs of methods none is significant after Holm (smallest uncorrected p = 0.008, Holm 0.16, model-guided PBIL + HB vs random search).
 
-**Disturbed block.** In 8 of the 280 runs, all with seed 1, nothing was fully trained within the limit, so their result is a partly trained
-configuration. The run log shows a slow period from 11:09 to about 15:30 on 2026-12-20, covering seed 1 and the start of seed 2 on
-hls4ml_jets; 35 of the 52 runs in it tried at most half the usual number of configurations, against 0 of the other 188. We suspect other load on the laptop but cannot confirm it. Without that block (post hoc): QEA + HB minus PBIL + HB −0.06 (−0.13 to +0.01, 3/5), minus random + HB +0.21
-(+0.01 to +0.52, 6/2, uncorrected p = 0.11), minus TPE +0.30 (−0.06 to +0.91), minus DEHB +0.06 (−0.09 to +0.26). The gate result
-does not depend on that block; the size of the gain from learning does. The block should be rerun on an idle machine.
+**Redone runs.** The machine was slow from 11:09 to about 15:30 on 2026-12-20: 35 of the 52 runs in that period tried at most half the usual number of
+configurations, against 0 of the other 188, and 8 finished no full training. We suspect other load but cannot confirm it. After seeing
+the results we redid the whole block for all six methods (seed 1, and seed 2 on hls4ml_jets, 54 runs) on an idle machine on 2026-12-23.
+All redone runs count, including one TPE run that was slow again. Original differences: vs PBIL + HB −0.07, vs random + HB +0.04, vs
+TPE +0.39, vs DEHB +0.02. No conclusion on significance changes. Old rows: `results_study/raw_disturbed.csv`.
 
 ### 5.4b Each rule at its own best step (post-hoc, rule fixed before running)
 
@@ -231,7 +231,7 @@ real training. If it does not, the conclusion is limited to the surrogates and s
   chosen before any result and stays in, but it can hardly separate the methods.
 - Only tabular classification. No entanglement-based quantum-inspired method was tested, so the gate result covers only
   independent Q-bits.
-- Times come from a shared machine, which disturbed one block of study D (section 5.4).
+- Times come from a shared machine, which slowed one block of study D that had to be redone (section 5.4).
 - Continued training favours methods that promote a configuration unchanged. DEHB usually creates a new one at the next level, so it
   mostly trains from scratch there. This is how DEHB is designed, but it means study D compares whole methods, not samplers alone.
 

@@ -334,13 +334,13 @@ XGBoost, 100,968 to 1,025,009 rows, 2 or 5 minutes per run, 5 seeds. Mean test a
 
 | Comparison | Difference | Wins/losses | Holm p |
 |---|---|---|---|
-| QEA + HB vs PBIL + HB (gate vs no gate) | −0.07 | 2/6 | 0.75 |
-| QEA + HB vs Random + HB | +0.04 | 5/3 | 0.77 |
-| QEA + HB vs TPE | +0.39 | 4/4 | 0.77 |
-| QEA + HB vs official DEHB | +0.02 | 3/5 | 0.95 (uncorrected) |
+| QEA + HB vs PBIL + HB (gate vs no gate) | −0.01 | 3/5 | 1.0 |
+| QEA + HB vs Random + HB | +0.17 | 6/2 | 0.12 |
+| QEA + HB vs TPE | +0.20 | 5/3 | 1.0 |
+| QEA + HB vs official DEHB | +0.17 | 3/5 | 0.84 (uncorrected) |
 
-No difference is significant. The gate shows no gain; random search ranks last. One block (seed 1 and part of seed 2) was disturbed and should be rerun
-(8 of 280 runs trained nothing fully; see `results_study/dehb.md` for the numbers without it).
+No difference is significant after correction. The gate shows no gain; random search ranks last. 54 runs from a period when the machine was slow
+were redone (old rows in `results_study/raw_disturbed.csv`, comparison in `results_study/dehb.md`).
 On the benchmark, in long runs (100 and 200 trainings), the gate is slightly but significantly worse (`results_benchmark/posthoc_long.md`). Full reasoning: [FINDINGS.md](FINDINGS.md).
 
 ### Real training: Covertype (581,012 rows, XGBoost)
